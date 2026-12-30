@@ -1,0 +1,215 @@
+<section class="scene" data-label="光与影" id="curtain">
+  <svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false"><defs>
+    <symbol id="paper-hare" viewBox="0 0 240 310">
+      <path fill="currentColor" fill-rule="evenodd" d="M41 303Q37 291 51 287L91 280Q73 269 66 250Q59 228 82 193Q74 178 61 175Q44 178 26 169Q15 163 20 153L27 144Q32 126 52 117Q61 113 75 112C57 77 31 21 45 9C55 0 80 35 92 61L103 88C107 52 129 -1 144 5C165 14 137 91 114 122Q132 138 123 163C165 178 197 205 201 236C216 218 238 230 233 246Q241 265 220 274L195 276Q196 299 167 303ZM44 143A4 4 0 1 0 52 143A4 4 0 1 0 44 143ZM54 31Q68 50 92 98Q65 72 54 31ZM139 23Q137 58 115 93Q126 49 139 23Z"/>
+      <path d="M85 213Q63 217 53 202Q47 197 38 198Q29 202 35 211Q44 228 74 235" fill="currentColor"/>
+    </symbol>
+    <symbol id="reed" viewBox="0 0 120 180"><path d="M2 178Q24 115 112 15M40 91Q11 42 36 29Q52 63 40 91M70 64Q62 27 86 4Q86 37 70 64M59 91Q93 62 112 78Q108 88 59 91M26 137Q60 109 84 123Q58 139 26 137M26 132Q5 126 5 89Q25 108 26 132" stroke="currentColor" fill="currentColor" stroke-width="2"/></symbol>
+    <symbol id="lamp" viewBox="0 0 116 140">
+    <path d="M5 134H79M42 134V39" stroke="currentColor" stroke-width="6" fill="none"/>
+    <path fill="currentColor" d="M8 19H35L79 4V75L35 60H8Q1 39 8 19"/>
+    <path d="M21 30V49M30 30V49M39 30V49" stroke="#f9ce84" stroke-width="2.8"/>
+    <circle cx="89" cy="40" r="10" fill="#f6b347"/><circle cx="89" cy="40" r="4.7" fill="#fff9e8"/>
+    </symbol>
+  </defs></svg>
+  <div class="front-visual" aria-hidden="true">
+   <svg viewBox="0 0 820 740" preserveAspectRatio="xMidYMid meet">
+    <defs>
+      <radialGradient id="spot" cx="52%" cy="42%" r="62%"><stop stop-color="#fff2c3"/><stop offset=".52" stop-color="#ffda87"/><stop offset=".88" stop-color="#f8aa40"/><stop offset="1" stop-color="#e58430"/></radialGradient>
+      <radialGradient id="haze"><stop stop-color="#f8a12e" stop-opacity=".39"/><stop offset="1" stop-color="#f49827" stop-opacity="0"/></radialGradient>
+      <linearGradient id="beam" x1="0" x2=".88" y1=".64" y2="0"><stop stop-color="#ffcc7a" stop-opacity=".28"/><stop offset="1" stop-color="#ffe6af" stop-opacity=".015"/></linearGradient>
+      <linearGradient id="base" x1="0" x2="1"><stop stop-color="#ffc45a" stop-opacity="0"/><stop offset=".35" stop-color="#ffc45a"/><stop offset="1" stop-color="#ffc45a" stop-opacity="0"/></linearGradient>
+      <clipPath id="lit"><circle cx="480" cy="355" r="270"/></clipPath>
+      <filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".67" numOctaves="3" stitchTiles="stitch"/></filter>
+    </defs>
+    <circle cx="480" cy="355" r="396" fill="url(#haze)"/>
+    <g fill="none" stroke="#ffdb89"><circle cx="480" cy="355" r="301" stroke-opacity=".22"/><circle cx="480" cy="355" r="316" stroke-dasharray="2 9" stroke-opacity=".5"/></g>
+    <circle cx="480" cy="355" r="270" fill="url(#spot)"/>
+    <g clip-path="url(#lit)">
+      <circle cx="480" cy="355" r="270" filter="url(#grain)" opacity=".16"/>
+      <path d="M170 519Q300 475 428 506Q600 551 797 420L822 686H168Z" fill="#b16529" opacity=".23"/>
+      <path d="M118 565Q301 464 510 542T830 494L818 707H123Z" fill="#773d1b" opacity=".20"/>
+      <path d="M178 592Q449 533 866 550V713H120Z" fill="#1c2733"/>
+      <g color="#51361f"><use href="#reed" x="610" y="410" width="105" height="163"/><use href="#reed" transform="translate(735 438) scale(-.78 .78)" width="135" height="160"/></g>
+      <use href="#paper-hare" x="310" y="147" width="339" height="423" color="#17212d"/>
+    </g>
+    <path d="M43 582L380 114Q686 128 726 541L43 587Z" fill="url(#beam)" opacity=".54"/>
+    
+    <path d="M5 625H774" stroke="url(#base)" stroke-width="2"/>
+    <use href="#lamp" x="4" y="565" width="53" height="62" color="#a17851"/>
+    <path d="M138 623H245L229 614H160L143 619Z" fill="#aa6f38"/>
+    <use href="#paper-hare" x="129" y="460" width="123" height="160" color="#ffe6b5"/>
+    <path d="M186 624V635M481 624V636" stroke="#f4bc65" stroke-width="1.5"/>
+    <g fill="#f4c17b"><circle cx="97" cy="410" r="2.2"/><circle cx="186" cy="243" r="3"/><circle cx="691" cy="118" r="2"/><circle cx="122" cy="514" r="2.5"/><circle cx="616" cy="664" r="2"/></g>
+   </svg>
+  </div>
+  <div class="front-copy">
+    <div class="eyebrow">纸影实验室　·　光的直线传播</div>
+    <h1>影子为什么<br><em>会变大？</em></h1>
+    <p class="lead">一盏灯，一块白幕。<br>还有一只不会长大的纸兔。</p>
+    <button class="begin" data-next>先猜一猜 <span aria-hidden="true">↗</span></button>
+  </div>
+</section>
+
+<section class="scene" data-label="先猜一猜" data-tone="paper" id="vote">
+  <div class="eyebrow">先不动手，选一个结果</div>
+  <h2>把纸兔移近灯，影子会怎样？</h2>
+  <p class="lead">灯和白幕固定，纸兔始终平行于白幕。</p>
+  <svg class="voting-art" viewBox="0 0 1000 236" role="img" aria-label="从左向右依次是固定的灯、可向左移动的纸兔、固定的白幕。">
+    <path d="M47 194H952" stroke="#786f60" stroke-width="1.2"/>
+    
+    <use href="#lamp" x="64" y="75" width="117" height="124" color="#263b41"/>
+    <path d="M892 20H913V195H892Z" fill="#243740"/><path d="M902 43V172" stroke="#fff8df" stroke-width="2" stroke-dasharray="4 7"/>
+    <use href="#paper-hare" x="508" y="32" height="166" width="132" color="#243740"/>
+    <path d="M470 104H305L324 86M305 104L324 122" stroke="#ac4427" stroke-width="4.5" stroke-linejoin="round" fill="none"/>
+    <text x="388" y="80" class="vote-way" font-weight="650" text-anchor="middle" font-size="24" fill="#a63e24">移近灯</text>
+    <g class="vote-names" fill="#384549" font-size="21" text-anchor="middle"><text x="129" y="226">灯</text><text x="569" y="226">纸兔</text><text x="901" y="226">白幕</text></g>
+  </svg>
+  <div class="vote-block">
+    <div class="answers" role="group" aria-label="预测影子高度"><button data-answer="高" aria-pressed="false">变高</button><button data-answer="低" aria-pressed="false">变矮</button><button data-answer="原" aria-pressed="false">一样高</button></div>
+    <p class="note" role="status" id="vote-status">先说出理由，再去做实验。</p>
+  </div>
+</section>
+
+<section class="scene" id="bench" data-label="动手验证" data-steps="2">
+  <div class="eyebrow">点光源模拟　·　侧视图，单位为厘米</div>
+  <h2 data-only="1">只动纸兔，观察白幕。</h2>
+  <h2 data-only="2" id="bench-opinion">换个位置，比较两次读数。</h2>
+  <div class="lab-layout">
+    <div>
+      <div class="graph" id="live-drawing"></div>
+      <div class="distance-edit">
+        <label for="distance">灯到纸兔 <output id="distance-value" for="distance">40</output> 厘米</label>
+        <input id="distance" type="range" min="15" max="50" step="1" value="40" aria-label="灯到纸兔的距离，单位厘米">
+      </div>
+    </div>
+    <div class="screen-plate">
+      <p>白幕正面</p>
+      <svg viewBox="0 0 220 246" role="img" aria-label="白幕上的纸兔影子随位置变化"><path d="M2 123H218" stroke="#604618" opacity=".36" stroke-dasharray="4 7"/><use id="shadow-on-screen" href="#paper-hare" color="#172534" x="74" y="78" width="72" height="90"/></svg>
+      <p>影子高 <output id="height-value">9</output> 厘米</p>
+    </div>
+  </div>
+  <div class="bench-foot">
+    <div class="row"><button class="quiet" data-place="40">放在 40 厘米</button><button class="quiet" data-place="20">放在 20 厘米</button><button class="quiet" id="rays" aria-pressed="false">显示光线</button></div>
+    <p class="note" data-only="1">先记 40 厘米处的影高，再移近灯。</p>
+    <p class="note" data-only="2" id="compare-vote" role="status"></p>
+  </div>
+</section>
+
+<section class="scene" id="proof" data-label="找规律" data-tone="paper" data-steps="3">
+  <div class="eyebrow">沿上下边缘画光线　·　单位为厘米</div>
+  <h2>从 6 厘米，到多高？</h2>
+  <div class="proof-grid">
+    <div class="graph" id="proof-drawing"></div>
+    <div class="proof-copy">
+      <p class="step-mark">01　定位置</p>
+      <p>灯到纸兔 20 厘米，<br>灯到幕 60 厘米。</p>
+      <div data-from="2"><p class="step-mark">02　数一数</p>
+        <p>灯到幕是灯到纸兔的 <b>3 倍</b>。</p><p class="eq">60 ÷ 20 = 3</p></div>
+      <div data-from="3"><p class="step-mark">03　求影高</p>
+        <p>每走 20，间距多 6。</p><p class="eq">6 × 3 = 18 厘米</p></div>
+    </div>
+  </div>
+  <p class="note" data-through="2">纸兔平行于白幕。两段距离都从发光点量起。</p>
+  <p class="note" data-from="3">影高 = 纸兔高度 × 灯到幕的距离 ÷ 灯到纸兔的距离。这里把发光处看成一个点。</p>
+</section>
+
+<section class="scene" id="mistake" data-label="找错" data-steps="3">
+  <div class="eyebrow">两次实验　·　纸兔都是 6 厘米高</div>
+  <h2 data-through="2">纸兔靠近灯，<wbr>影子怎么没变？</h2>
+  <h2 data-only="3">把白幕放回去，再比一次。</h2>
+  <div class="experiments">
+    <div><h3>第一次</h3><div class="graph" id="trial-a"></div><p>灯到纸兔 30 厘米，影高 12 厘米。</p></div>
+    <div><h3><span data-through="2">第二次</span><span data-only="3">重新做</span></h3><div class="graph" id="trial-b"></div><p>灯到纸兔 20 厘米，影高 <span data-through="2">12</span><span data-only="3">18</span> 厘米。</p></div>
+  </div>
+  <p class="finding" data-only="1">除了纸兔，还有什么移动了？</p>
+  <p class="finding" data-only="2">幕也动了。两次距离比都是 2。</p>
+  <p class="finding" data-only="3">只改一个条件，才能看清它的作用。</p>
+</section>
+
+<section class="scene" id="hands" data-label="同伴实验" data-tone="action">
+  <div class="eyebrow">双人练习　·　一台电脑也能轮流验证</div>
+  <h2>一个人选位置，<br>另一个人猜影高。</h2>
+  <div class="practice-content">
+    <ol>
+      <li>灯到幕保持 60 厘米，纸兔高 6 厘米。</li>
+      <li>选 15 到 50 厘米内的新距离，先写预测。</li>
+      <li>调好滑杆，看读数，再交换角色。</li>
+    </ol>
+    <button class="action" id="practice-open">打开练习台　↗</button>
+  </div>
+  <div class="mini-lab" hidden id="practice-lab">
+    <div class="graph" id="practice-drawing"></div>
+    <div class="mini-read">
+      <label for="pair-distance">灯到纸兔 <output id="pair-d">30</output> 厘米</label>
+      <input type="range" id="pair-distance" min="15" max="50" step="1" value="30" aria-label="练习距离，单位厘米">
+      <p id="pair-h" role="status"></p><button class="action" id="reveal-read">看读数</button> 
+      <button class="quiet" id="practice-close">回到任务</button>
+    </div>
+  </div>
+  <div class="time-row"><div data-clock="120"></div><p class="note">一个人也能先写后验。读数最多保留一位小数。</p></div>
+</section>
+
+<section class="scene" id="transfer" data-label="试着倒推" data-tone="paper">
+  <div class="eyebrow">换一块更远的白幕</div>
+  <h2>怎样得到 <span class="keep">12 厘米</span>高的影子？</h2>
+  <div class="challenge">
+    <div>
+      <p class="lead">这次灯到幕是 <b>80 厘米</b>。<br>纸兔仍高 6 厘米。</p>
+      <form id="challenge-form" novalidate>
+        <label for="attempt">纸兔应该放在离灯多远的位置？</label>
+        <div class="try-row"><input id="attempt" inputmode="numeric" autocomplete="off" maxlength="5" placeholder="？" aria-describedby="trial-hint"><span>厘米</span><button type="submit" class="action">试一试</button></div>
+      </form>
+      <p class="note" id="trial-hint">用 1 到 79 之间的整数作答。</p>
+      <button class="text-link" id="retry">重新作答</button>
+    </div>
+    <div class="target-panel">
+      <div id="aim" aria-hidden="true"><svg viewBox="0 0 264 216">
+        <path d="M44 14H220M44 202H220" stroke="currentColor" stroke-dasharray="5 5" stroke-opacity=".6"/>
+        <path d="M46 15V201M39 22L46 15L53 22M39 194L46 201L53 194" fill="none" stroke="currentColor" stroke-width="2"/>
+        <use href="#paper-hare" x="65" y="10" width="152" height="196" color="#1c3343"/>
+      </svg></div>
+      <p id="challenge-output" role="status">目标影高　12 厘米</p>
+    </div>
+  </div>
+</section>
+
+<section class="scene" id="solo" data-label="自己画一次" data-steps="2">
+  <p class="eyebrow">换一组数　·　先在纸上画　·　单位为厘米</p>
+  <h2>从灯量起，<span class="keep">纸兔</span>放在哪里？</h2>
+  <p class="lead">灯到幕 <b class="keep">75 厘米</b>，纸兔高 <span class="keep">6 厘米</span>，要让影子高 <b class="keep">18 厘米</b>。</p>
+  <div class="measure-scene">
+    <svg viewBox="0 0 960 280" role="img" id="side-question" aria-label="灯在左边，幕在右边。请画出纸兔的位置。">
+      <path d="M92 108H842" stroke="#b3bcc4" stroke-width="2" stroke-dasharray="7 6"/>
+      <circle cx="92" cy="108" r="10" fill="#ffc46a"/><path d="M842 18V198" stroke="#ffca76" stroke-width="9"/>
+      <g fill="#f7f1e3" text-anchor="middle" font-size="29" font-weight="650">
+        <text x="92" y="74">灯</text><text x="892" y="102">幕</text><text x="892" y="138" fill="#ffca76">18</text>
+      </g>
+      <g data-only="2" fill="none" stroke="#ffce87" stroke-width="2.4">
+        <path d="M842 18L92 108L842 198"/>
+        <path d="M342 78V138" stroke-width="10" stroke="#fff3d5"/>
+        <path d="M92 218H342M92 210V226M342 210V226"/>
+        <path d="M342 218H842M842 210V226" stroke="#cad7db" stroke-dasharray="5 6"/>
+        <g stroke="none" fill="#ffca76" font-weight="650" text-anchor="middle" font-size="30">
+          <text x="342" y="53" fill="#fff6e2">纸兔 6</text>
+          <text x="217" y="262">25</text><text x="592" y="262" fill="#cad7db">50</text>
+        </g>
+      </g>
+    </svg>
+  </div>
+  <p class="solo-answer" data-only="1">先画两条光线，再标出纸兔。跟同伴说说，你量的是哪一段？</p>
+  <p class="solo-answer" data-only="2">影高是 3 倍。75 ÷ 3 = 25 厘米。纸兔到幕还有 50 厘米。</p>
+</section>
+
+<section class="scene" id="after" data-label="带走一个问题" data-steps="2">
+  <div class="close-art" aria-hidden="true">
+    <svg viewBox="0 0 460 460"><defs><radialGradient id="final-spot" cx="50%" cy="40%" r="60%"><stop stop-color="#fff1bc"/><stop offset=".6" stop-color="#ffdb86"/><stop offset="1" stop-color="#f8aa40"/></radialGradient></defs><circle cx="230" cy="230" r="215" stroke="#ffc46a" stroke-opacity=".65" stroke-dasharray="3 9" fill="none"/><circle cx="230" cy="230" r="187" fill="url(#final-spot)"/><use href="#paper-hare" x="118" y="82" height="292" width="226" color="#112432"/></svg>
+  </div>
+  <div class="close-copy">
+    <div class="eyebrow">最后一问　·　仍然用点光源</div>
+    <h2>能让影子比<br>纸兔本身还矮吗？</h2>
+    <p data-only="1" class="lead">纸兔放在灯和幕之间，平行于白幕。<br>先画出两条光线，再说理由。</p>
+    <div data-only="2" class="last-line"><p class="lead">不能。纸兔离灯比白幕近，<br>光往前走，范围还在变大。</p><p class="note">贴近白幕时，影高接近纸兔本身的高度。<br>真实的灯有大小，影子的边缘可能模糊。</p></div>
+    <button data-go="bench/1" class="text-link" data-from="2">回实验台再试一次 →</button>
+  </div>
+</section>

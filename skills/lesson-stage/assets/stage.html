@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>@@TITLE@@</title>
+<style>
+*{box-sizing:border-box}
+:root{--sans:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;--serif:"Songti SC","STSong","Noto Serif CJK SC",serif;--mono:ui-monospace,"SFMono-Regular",Menlo,monospace;color-scheme:dark}
+html,body{margin:0;background:#101216;font-family:var(--sans)}
+body{min-height:100vh;min-height:100dvh;display:grid;place-items:center}
+[hidden]{display:none!important}
+button,a,input,textarea,select,summary{font:inherit;color:inherit;touch-action:manipulation}
+button,a,summary,[type=range]{cursor:pointer}
+button{border:0;background:transparent;margin:0;padding:0}button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid var(--accent,#f8bd59);outline-offset:5px}
+button{line-height:1.3}a{text-underline-offset:.22em}
+#q-stage{--bg:#111d2b;--ink:#fff9ea;--sub:#ccdae3;--accent:#ffca6a;--on-accent:#192029;--hair:color-mix(in srgb,var(--ink) 20%,transparent);background:var(--bg);color:var(--ink);position:relative;container-type:inline-size;width:min(100vw,177.777778vh);width:min(100vw,177.777778dvh);aspect-ratio:16/9;overflow:hidden;isolation:isolate}
+#q-stage[data-tone="paper"]{--bg:#f6f2e6;--ink:#162231;--sub:#41505c;--accent:#9e3d22;--on-accent:#fffaf2;color-scheme:light}
+#q-stage[data-tone="action"]{--bg:#f8ca65;--ink:#172233;--sub:#453521;--accent:#1a3141;--on-accent:#faf5d8;color-scheme:light}
+.q-head,.q-foot{position:absolute;left:4.65cqw;right:4.65cqw;display:flex;align-items:center;z-index:5;color:var(--sub);font-size:max(1.14cqw,13px);font-weight:550;line-height:1.3;gap:1.2cqw;pointer-events:none}
+.q-head{top:1.42cqw}.q-foot{bottom:1.27cqw}
+.q-head>* , .q-foot>*{pointer-events:auto}
+.q-head button,.q-foot button{min-width:max(34px,2.85cqw);min-height:max(34px,2.85cqw);display:inline-flex;align-items:center;justify-content:center;gap:.63cqw}
+.q-head button:hover,.q-foot button:not(:disabled):hover{color:var(--accent)}
+.q-head svg,.q-foot svg{height:max(20px,1.64cqw);width:max(20px,1.64cqw);fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.q-shift{margin-left:auto}
+#q-open{flex:none;color:var(--ink);font-weight:650}#q-where{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-left:1px solid var(--hair);padding-left:1.2cqw}
+#q-progress{display:flex;height:36px;align-items:center;gap:.24cqw;max-width:48cqw;min-width:0}
+#q-progress button{min-width:0;width:clamp(20px,2.3cqw,38px);height:30px}
+#q-progress button:before{content:"";width:88%;height:3px;background:var(--hair)}
+#q-progress button.is-set:before{background:var(--sub)}
+#q-progress button[aria-current]:before{background:var(--accent);height:6px}
+#q-pages{white-space:nowrap;font:500 max(14px,1.16cqw)/1.1 var(--mono);font-variant-numeric:tabular-nums;letter-spacing:.02em}#q-pages b{color:var(--ink)}
+.scene{position:absolute;inset:0;padding:6.3cqw 5.1cqw 5.85cqw;display:flex;flex-direction:column;justify-content:center;isolation:isolate;overflow-wrap:anywhere;line-height:1.48;font-size:max(1.9cqw,18px)}
+#q-stage:not([data-tone])>.scene{visibility:hidden}.scene:focus{outline:none}
+.scene :where(p,h1,h2,h3,figure,blockquote,dl,dd){margin:0}
+.scene :where(h1,h2,h3){color:var(--ink);font-weight:700;line-height:1.14;letter-spacing:-.025em;text-wrap:balance}
+.scene h1{font-size:7cqw}.scene h2{font-size:4.35cqw}.scene h3{font-size:2.55cqw}
+.scene :where(img,video,svg){display:block;max-width:100%}
+.scene .eyebrow{font-size:max(15px,1.32cqw);letter-spacing:.09em;font-weight:650;color:var(--accent);margin:0 0 1.25cqw}
+.scene .lead{font-size:2.25cqw;line-height:1.54;color:var(--sub)}
+.scene .two{display:grid;grid-template-columns:1fr 1.3fr;gap:4cqw;align-items:center}.two>*{min-width:0}
+.scene .action,.scene .quiet{font-size:max(17px,1.65cqw);font-weight:630;border-radius:.45em;min-height:44px;padding:.62em 1.03em;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;gap:.45em}
+.scene .action{background:var(--accent);color:var(--on-accent)}.scene .quiet{border:1px solid var(--hair);color:var(--ink)}
+.scene .action:hover,.scene .quiet:hover{box-shadow:0 0 0 2px var(--ink)}
+.scene .row{display:flex;flex-wrap:wrap;gap:.85cqw;align-items:center}.scene .note{font-size:max(15px,1.35cqw);color:var(--sub);line-height:1.5}
+[data-zoom]{cursor:zoom-in}
+[data-clock]{display:flex;align-items:center;gap:1.3em;flex-wrap:wrap}
+[data-clock] time{font:650 1.7em/1.2 var(--mono);letter-spacing:-.04em}
+[data-clock] button{font-size:max(16px,.86em);font-weight:600;min-height:44px;text-decoration:underline;text-underline-offset:.32em}
+dialog{color:#f8f3e7;background:#162433;border:1px solid #526170;border-radius:14px;width:min(700px,93vw);padding:0;max-height:87dvh}
+dialog::backdrop{background:#060d18da}
+.q-dh{display:flex;align-items:center;justify-content:space-between;gap:2em;padding:12px 24px;background:#162433;position:sticky;top:0;z-index:4;font-size:18px}
+.q-dh button{color:#ffcd76;padding:12px 0}
+#q-index nav button{scroll-margin-top:85px}#q-index nav{padding:4px 24px 14px}#q-index p{font-size:15px;padding:0 24px 24px;color:#c4cfdd;line-height:1.66}
+#q-index nav button{width:100%;text-align:left;border-top:1px solid #41505e;display:flex;align-items:baseline;gap:1em;padding:12px 6px;font-size:19px}
+#q-index nav button span{font:14px var(--mono);color:#e2ba72}#q-index nav button[aria-current],#q-index nav button:hover{color:#ffce75}
+#q-lightbox{max-width:94vw;width:94vw;max-height:94dvh}#q-picture{padding:2px 20px 20px;display:grid;place-items:center}
+#q-picture img{display:block;width:100%;height:76dvh;object-fit:contain}
+@media(prefers-reduced-motion:no-preference){.scene.q-in{animation:q-enter .24s cubic-bezier(.2,.7,.2,1)}.q-show{animation:q-rise .18s ease-out}@keyframes q-enter{from{opacity:.15;transform:translateY(5px)}}@keyframes q-rise{from{opacity:0;transform:translateY(.3em)}}}
+@media(max-aspect-ratio:6/5),(max-width:759px),(max-height:480px){
+ body{display:block}#q-stage{width:100%;min-height:100vh;min-height:100dvh;aspect-ratio:auto;overflow:visible;display:flex;flex-direction:column}
+ .q-head,.q-foot{position:relative;left:auto;right:auto;top:auto;bottom:auto;padding:7px 5vw;min-height:53px;gap:10px;font-size:14px;background:var(--bg)}
+ .q-head{border-bottom:1px solid var(--hair)}.q-foot{position:sticky;bottom:0;pointer-events:auto;border-top:1px solid var(--hair);margin-top:auto;padding-bottom:max(8px,env(safe-area-inset-bottom))}
+ #q-where{padding-left:10px}#q-progress{gap:1px;flex:1;max-width:40vw}#q-progress button{min-width:0;width:26px;min-height:36px}
+ .q-foot button,.q-head button{min-width:38px;min-height:38px}
+ .scene{position:relative;inset:auto;justify-content:flex-start;padding:6vw 5.5vw 8vw;min-height:calc(100dvh - 115px);font-size:clamp(18px,3.2vw,26px)}
+ .scene .eyebrow{font-size:clamp(14px,2.25vw,19px);margin-bottom:.95em}
+ .scene h1{font-size:clamp(42px,11.5vw,96px)}.scene h2{font-size:clamp(31px,7.5vw,60px)}.scene h3{font-size:clamp(23px,5vw,38px)}.scene .lead{font-size:clamp(19px,4.3vw,32px)}
+ .scene .two{grid-template-columns:minmax(0,1fr);gap:6vw}.scene .note{font-size:clamp(15px,2.6vw,21px)}
+ .scene .row{gap:10px}.scene .action,.scene .quiet{font-size:clamp(17px,3.75vw,23px)}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+@media(min-aspect-ratio:6/5) and (min-width:760px) and (max-width:955px) and (min-height:481px){
+ .q-head{top:.8cqw}.q-foot{bottom:.7cqw}
+ .q-head button,.q-foot button,#q-progress{min-height:30px;height:30px}
+ .scene{font-size:max(16px,1.9cqw)}
+ .scene .eyebrow,.scene .note{font-size:14px}
+ .scene .action,.scene .quiet,[data-clock] button{font-size:15px;min-height:35px}
+}
+@@SKIN@@
+</style></head>
+<body>
+<main id="q-stage" aria-label="课堂演示">
+<header class="q-head"><button id="q-open" title="目录"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h12M3 18h18"/></svg>目录</button><span id="q-where"></span><button class="q-shift" id="q-full" aria-label="切换全屏" title="全屏"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6M9 21H3v-6"/></svg></button></header>
+@@SCENES@@
+<footer class="q-foot"><div id="q-progress" aria-label="当前页步骤"></div><span class="q-shift" id="q-pages" aria-live="polite"></span><button id="q-prev" aria-label="上一步" title="上一步"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m6-6-6 6 6 6"/></svg></button><button id="q-next" aria-label="下一步" title="下一步"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button></footer>
+</main>
+<dialog id="q-index" aria-labelledby="q-name"><div class="q-dh"><b id="q-name">@@TITLE@@</b><button data-close>关闭</button></div><nav></nav><p>用左右键前后走，先走页内步骤，再跨页。空格默认前进，焦点在按钮上时会按下按钮。Home / End 到首尾，Esc 关闭弹窗。输入和滑杆操作优先。</p></dialog>
+<dialog id="q-lightbox" aria-label="查看大图"><div class="q-dh"><b>查看大图</b><button data-close>关闭</button></div><div id="q-picture"></div></dialog>
+<noscript>这份课件需要在允许本地 JavaScript 的浏览器中打开。</noscript>
+<script>
+
+(() => {
+  "use strict";
+  const one = s => document.querySelector(s), many = (s, p = document) => Array.from(p.querySelectorAll(s));
+  const holder = one('#q-stage'), panels = many('#q-stage > .scene');
+  const menu = one('#q-index'), box = one('#q-lightbox'), bar = one('#q-progress');
+  const back = one('#q-prev'), forward = one('#q-next'), full = one('#q-full');
+  const pad = n => String(n).padStart(2, '0');
+  const steps = i => Number(panels[i].dataset.steps || 1);
+  let page = -1, step = 0, count = panels.length, prevURL = '';
+  const timers = new Map();
+  function pause(node) {
+    if (node.matches('video,audio')) node.pause();
+    if (node.matches('[data-clock]')) timers.get(node)?.pause();
+    many('video,audio', node).forEach(v => v.pause());
+    many('[data-clock]', node).forEach(t => timers.get(t)?.pause());
+  }
+  function setupTimer(el) {
+    const initial = Number(el.dataset.clock), label = document.createElement('time');
+    const toggle = document.createElement('button'), reset = document.createElement('button');
+    let remain = initial, tick = null, deadline = 0;
+    function paint() {
+      const time=remain > 0 ? pad(Math.floor(remain/60))+':'+pad(remain%60) : '时间到';
+      const text=remain===0?'已结束':tick!==null?'暂停':remain===initial?'开始计时':'继续';
+      if(toggle.disabled!==(remain===0))toggle.disabled=remain===0;
+      if(toggle.textContent!==text)toggle.textContent=text;
+      if(label.textContent!==time||label.dataset.state!==text){label.dataset.state=text;label.textContent=time}
+    }
+    function stop() { if (tick !== null) clearInterval(tick); tick = null; paint(); }
+    function draw() { remain = Math.max(0, Math.ceil((deadline - performance.now()) / 1000)); if (!remain) stop(); else paint(); }
+    toggle.onclick = () => {
+      if (tick !== null) return stop();
+      deadline = performance.now() + remain * 1000;
+      tick = setInterval(draw, 160); paint();
+    };
+    reset.textContent = '复位';
+    reset.onclick = () => { remain = initial; stop(); };
+    label.setAttribute('role','timer');
+    el.append(label, toggle, reset); paint(); timers.set(el, { pause: stop });
+  }
+  many('[data-clock]').forEach(setupTimer);
+  function readURL() {
+    const [key, n] = location.hash.slice(1).split('/');
+    let i = panels.findIndex(el => el.id === key);
+    if (i < 0) return [0,1];
+    const t = Number(n);
+    return [i, Math.max(1,Math.min(steps(i), Number.isInteger(t) ? t : 1))];
+  }
+  function show(i,t=1,skip=false) {
+    if (!Number.isInteger(i) || i < 0 || i >= count || !Number.isInteger(t) || t < 1 || t > steps(i)) return;
+    const old = page, lastStep = step;
+    const node = panels[i];
+    if (old !== i && old >= 0) {
+      const prev = panels[old]; pause(prev);
+      prev.dispatchEvent(new CustomEvent('q:leave',{bubbles:true,detail:{page:old+1,step:lastStep,nextPage:i+1,nextStep:t,skip}}));
+      prev.classList.remove('q-in'); prev.hidden = true;
+    }
+    page=i; step=t;
+    holder.dataset.tone = node.dataset.tone || 'night';
+    node.hidden=false;
+    node.dataset.current = String(step);
+    if (i !== old) { node.classList.toggle('q-in',!skip); window.scrollTo(0,0); }
+    many('[data-from],[data-only],[data-through]',node).forEach(el => {
+      const d=el.dataset;
+      const seen=(!d.only || +d.only===step) && (!d.from || step>=+d.from) && (!d.through || step<=+d.through);
+      const hidden=el.hasAttribute('hidden');
+      if (!seen && !hidden) pause(el);
+      el.classList.toggle('q-show', !skip && seen && hidden && old===i);
+      el.toggleAttribute('hidden',!seen);
+    });
+    if (i !== old) {
+      bar.replaceChildren();
+      if (steps(i)>1) for(let j=1;j<=steps(i);j++) {
+        const b=document.createElement('button');
+        b.setAttribute('aria-label','第 '+j+' 步');b.title='第 '+j+' 步';b.onclick=()=>show(i,j);bar.append(b);
+      }
+    }
+    many('button',bar).forEach((b,j)=>{
+      b.classList.toggle('is-set',j+1<=step);
+      if(j+1===step)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');
+    });
+    many('nav button',menu).forEach((b,j)=>{
+      if(j===i)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');
+    });
+    one('#q-where').textContent=node.dataset.label;
+    back.disabled=page===0 && step===1;
+    forward.disabled=page===count-1 && step===steps(i);
+    one('#q-pages').innerHTML='<b>'+pad(i+1)+'</b> / '+pad(count);
+    const key='#'+node.id+'/'+step;
+    prevURL=key;
+    if (location.hash!==key) {try{history.replaceState(null,'',key);}catch(_){location.replace(key);}}
+    const event=new CustomEvent('q:show',{bubbles:true,detail:{page:i+1,step,lastStep,entering:old!==i,skip}});
+    node.dispatchEvent(event);
+    if(old>=0 && (old!==i || document.activeElement?.closest('[hidden]')))node.focus({preventScroll:true});
+  }
+  function next() { if(step<steps(page))show(page,step+1);else show(page+1); }
+  function prior() { if(step>1)show(page,step-1);else if(page>0)show(page-1,steps(page-1)); }
+  panels.forEach((s,i)=>{
+    s.hidden=true;s.tabIndex=-1;
+    const b=document.createElement('button'), n=document.createElement('span');
+    n.textContent=pad(i+1); b.append(n,document.createTextNode(s.dataset.label));
+    b.onclick=()=>{menu.close();if(i!==page)show(i,1)};menu.querySelector('nav').append(b);
+  });
+  many('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+  [menu,box].forEach(d=>d.addEventListener('click',ev=>{
+    if(ev.target!==d)return;
+    const r=d.getBoundingClientRect();
+    if(ev.clientX<r.left || ev.clientX>r.right || ev.clientY<r.top || ev.clientY>r.bottom)d.close();
+  }));
+  one('#q-open').onclick=()=>{
+    pause(panels[page]);menu.showModal();
+    const selected=menu.querySelector('[aria-current="page"]');
+    selected?.focus({preventScroll:true});selected?.scrollIntoView({block:'center'});
+  };
+  if(!document.fullscreenEnabled)full.hidden=true;
+  full.onclick=async()=>{try{ if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen(); }catch(_){full.title='当前环境不允许全屏，可用浏览器全屏功能';}};
+  back.onclick=prior;forward.onclick=next;
+  many('[data-zoom]').forEach(b=>{b.onclick=()=>{
+    const img=b.querySelector('img'); if(!img)return;
+    if(window.LessonMarkedZoom?.(b, img, box, one('#q-picture'))){
+      pause(panels[page]);box.showModal();return;
+    }
+    const pic=img.cloneNode();
+    for (const a of ['id','loading','width','height','style','class','hidden'])pic.removeAttribute(a);
+    one('#q-picture').replaceChildren(pic);
+    pause(panels[page]);box.showModal();
+  }});
+  many('[data-next]').forEach(b=>b.onclick=next);
+  many('[data-back]').forEach(b=>b.onclick=prior);
+  many('[data-go]').forEach(b=>b.onclick=()=>{
+    const [id,s]=b.dataset.go.split('/');show(panels.findIndex(x=>x.id===id),Number(s||1),b.hasAttribute('data-skip'));
+  });
+  document.addEventListener('keydown',e=>{
+    if(e.defaultPrevented||e.isComposing||e.altKey||e.metaKey||e.ctrlKey||e.shiftKey||document.querySelector('dialog[open]'))return;
+    const x=e.target;
+    if(x.closest?.('input,select,textarea,audio,video,iframe,summary,[data-local-keys],[role=slider]')||x.isContentEditable)return;
+    if(e.key===' '&&x.closest?.('button,a,[role=button]'))return;
+    const action=({ArrowRight:next,ArrowLeft:prior,PageDown:next,PageUp:prior,' ':next,Home:()=>show(0),End:()=>show(count-1,steps(count-1))})[e.key];
+    if(typeof action!=='function')return;
+    e.preventDefault();if(!e.repeat)action();
+  });
+  addEventListener('hashchange',()=>{if(location.hash!==prevURL){[menu,box].forEach(d=>{if(d.open)d.close()});show(...readURL());}});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden&&page>=0)pause(panels[page]);});
+  window.LessonStage=Object.freeze({
+    next, prior, pause:()=>{if(page>=0)pause(panels[page])}, goto:(id,n=1)=>show(panels.findIndex(q=>q.id===id),n),
+    current:()=>({id:panels[page]?.id, step, page:page+1, total:count, steps:page<0?0:steps(page)})
+  });
+  document.addEventListener('DOMContentLoaded',()=>show(...readURL()),{once:true});
+})();
+</script>
+<script>
+@@LAB@@
+</script>
+</body>
+</html>

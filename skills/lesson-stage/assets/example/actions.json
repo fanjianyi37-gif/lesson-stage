@@ -1,0 +1,272 @@
+[
+  {
+    "label": "首次悬停换到结构",
+    "hash": "#map/1",
+    "actions": [
+      {
+        "hover": "[data-pick=parts]"
+      }
+    ],
+    "settle": 640,
+    "expect": "#map/1",
+    "visible": "[data-choice=parts]:not([hidden]) .qm-link"
+  },
+  {
+    "label": "点选位置并进入支路",
+    "hash": "#map/1",
+    "actions": [
+      {
+        "click": "[data-pick=point]"
+      },
+      {
+        "click": "[data-choice=point] .qm-link"
+      }
+    ],
+    "settle": 1040,
+    "expect": "#point/1",
+    "visible": "#point .qm-surface"
+  },
+  {
+    "label": "拆开放映机",
+    "hash": "#parts/1",
+    "actions": [
+      "ArrowRight"
+    ],
+    "settle": 1540,
+    "expect": "#parts/2",
+    "visible": "#inside[data-view=explode][data-ready=live] canvas"
+  },
+  {
+    "label": "拆开后拖动再复位",
+    "hash": "#parts/2",
+    "actions": [
+      {
+        "drag": "#inside canvas",
+        "from": [
+          0.4,
+          0.6
+        ],
+        "to": [
+          0.69,
+          0.4
+        ],
+        "ms": 770,
+        "hold": 0,
+        "held": "#inside[style*=grabbing] canvas"
+      },
+      {
+        "click": "[data-reset-model]"
+      }
+    ],
+    "settle": 1030,
+    "expect": "#parts/2",
+    "visible": "#inside[data-view=explode][data-moving=false] canvas"
+  },
+  {
+    "label": "定位船灯",
+    "hash": "#point/1",
+    "actions": [
+      "ArrowRight"
+    ],
+    "settle": 1170,
+    "expect": "#point/2",
+    "visible": ".qm-details [data-detail='2'][data-open]"
+  },
+  {
+    "label": "核对后返回观察船灯",
+    "hash": "#point/1",
+    "actions": [
+      "ArrowRight",
+      "ArrowRight",
+      "ArrowRight",
+      "ArrowLeft",
+      "ArrowLeft"
+    ],
+    "settle": 1080,
+    "expect": "#point/2",
+    "visible": ".qm-details [data-detail='2'][data-open]"
+  },
+  {
+    "label": "改一处字号",
+    "hash": "#pair/3",
+    "actions": [
+      {
+        "click": "#swap"
+      }
+    ],
+    "settle": 800,
+    "expect": "#pair/3",
+    "visible": "#poster-a.shrunk"
+  },
+  {
+    "label": "独立找颜色时撤下框和特写",
+    "hash": "#point/2",
+    "actions": [
+      "ArrowRight"
+    ],
+    "expect": "#point/3",
+    "visible": "[data-detail='3'][data-open]",
+    "settle": 1020
+  },
+  {
+    "label": "看原画保留当前框",
+    "hash": "#point/4",
+    "actions": [
+      {
+        "click": "#point .qm-surface"
+      }
+    ],
+    "expect": "#point/4",
+    "visible": "#q-picture .qm-detail-plane [data-open]",
+    "settle": 1020
+  },
+  {
+    "label": "自由选看第三层",
+    "hash": "#layers/1",
+    "actions": [
+      {
+        "click": "#layers [data-go='layers/4']"
+      }
+    ],
+    "expect": "#layers/4",
+    "visible": "#layers[data-current='4'] .separated",
+    "settle": 1020
+  },
+  {
+    "label": "切换界面并读出原字号",
+    "hash": "#resize/1",
+    "actions": [
+      "ArrowRight"
+    ],
+    "expect": "#resize/2",
+    "visible": "#resize [data-shot='view2']:not([hidden]) [data-open]:last-of-type",
+    "settle": 1370
+  },
+  {
+    "label": "双框与笔刷同一步",
+    "hash": "#resize/2",
+    "actions": [
+      "ArrowRight"
+    ],
+    "expect": "#resize/3",
+    "visible": "#resize [data-shot='view3']:not([hidden]) [data-open] .qm-tag",
+    "settle": 1370
+  },
+  {
+    "label": "二次放大时保留两处证据",
+    "hash": "#resize/3",
+    "actions": [
+      {
+        "click": "#resize .qm-target:not([hidden]) .qm-surface"
+      },
+      {
+        "click": ".qm-enlarge"
+      }
+    ],
+    "expect": "#resize/3",
+    "visible": "#q-picture [data-large] [data-open] .qm-tag",
+    "settle": 520
+  },
+  {
+    "label": "退一步收回完成标准",
+    "hash": "#resize/5",
+    "actions": [
+      "ArrowLeft"
+    ],
+    "expect": "#resize/4",
+    "visible": "#resize [data-shot='view4']:not([hidden]) [data-open]:last-of-type",
+    "settle": 1370
+  },
+  {
+    "label": "从看示范切到动手做",
+    "hash": "#resize/5",
+    "actions": [
+      "ArrowRight"
+    ],
+    "expect": "#edit/1",
+    "visible": "#letter-tool",
+    "settle": 1370
+  },
+  {
+    "label": "识别照抄的旧条件",
+    "hash": "#edit/1",
+    "actions": [
+      {
+        "click": "[data-layer-choice=title]"
+      },
+      {
+        "click": ".lt-presets button:first-child"
+      },
+      {
+        "click": "#check-edit"
+      }
+    ],
+    "expect": "#edit/1",
+    "visible": "#edit-result:not(:empty)",
+    "settle": 535,
+    "text": "32 是原来的一半。想一想，这次要留下四份里的几份？"
+  },
+  {
+    "label": "修改错层得到针对性反馈",
+    "hash": "#edit/1",
+    "actions": [
+      {
+        "click": "[data-layer-choice=stamp]"
+      },
+      {
+        "click": "#lt-minus"
+      },
+      {
+        "click": "#check-edit"
+      }
+    ],
+    "expect": "#edit/1",
+    "visible": "#edit-result:not(:empty)",
+    "settle": 530,
+    "text": "印章大小变了。把印章调回 16，再检查题字。"
+  },
+  {
+    "label": "自己改完还要看原稿",
+    "hash": "#edit/1",
+    "actions": [
+      {
+        "click": "[data-layer-choice=title]"
+      },
+      {
+        "click": ".lt-presets button:nth-child(2)"
+      },
+      {
+        "click": "#check-edit"
+      }
+    ],
+    "expect": "#edit/1",
+    "visible": "#edit-result:not(:empty)",
+    "settle": 480,
+    "text": "字号改对了。点一次「对照原稿」，再切回来，看看船灯和印章。"
+  },
+  {
+    "label": "核对过原稿再验证",
+    "hash": "#edit/1",
+    "actions": [
+      {
+        "click": "[data-layer-choice=title]"
+      },
+      {
+        "click": ".lt-presets button:nth-child(2)"
+      },
+      {
+        "click": "#lt-before"
+      },
+      {
+        "click": "#lt-before"
+      },
+      {
+        "click": "#check-edit"
+      }
+    ],
+    "expect": "#edit/1",
+    "visible": "#edit-result:not(:empty)",
+    "settle": 480,
+    "text": "题字从 64 变成 48，印章仍是 16。请同伴再指一处没有变化的地方。"
+  }
+]

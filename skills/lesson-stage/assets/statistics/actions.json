@@ -1,0 +1,5 @@
+[
+  {"label":"先投票再揭开刻度","hash":"#guess/1","actions":[{"click":"#guess .vote:last-child"},{"click":"#guess button.action[data-next]"}],"settle":850,"expect":"#guess/2","visible":"#response-title","text":"刻度补齐了，现在可以算了。"},
+  {"label":"保留人数，点按归零","hash":"#scale/1","actions":[{"click":"#zero"}],"settle":930,"expect":"#scale/1","visible":"#zero[aria-pressed=true]"},
+  {"label":"保留人数，拖回零起点","hash":"#scale/1","actions":[{"drag":"#origin","from":[0.97,0.5],"to":[0.005,0.5],"ms":800,"hold":110}],"settle":600,"expect":"#scale/1","visible":"#zero[aria-pressed=true]"}
+]

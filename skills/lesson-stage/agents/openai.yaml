@@ -1,0 +1,4 @@
+interface:
+  display_name: "课堂舞台 LessonStage"
+  short_description: "制作能逐步演示、当场练习和换题验证的中文互动课件，配套独立学生资料"
+  default_prompt: "用 $lesson-stage 根据我的主题和学生情况制作互动课件。先演示最难讲的一步，再让学生动手练习、换题检验，给我能直接放映的 HTML 和可修改的源稿。"

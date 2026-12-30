@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>互动课件工作台 · 备课与试放</title>
+<style>@@STUDIO_CSS@@</style></head>
+<body>
+<header class="top">
+  <div class="mark"><svg aria-hidden="true" viewBox="0 0 40 40"><rect width="40" height="40" fill="#193b3e" rx="12"/><path d="M8 23L20 29 32 23M8 17L20 23 32 17 20 11Z" fill="none" stroke="#cef28a" stroke-width="2.4" stroke-linejoin="round"/></svg><strong>互动课件工作台</strong></div>
+  <div class="filebar"><button id="new">新建</button><button id="load">打开工程</button><input id="pick" type="file" accept=".json,application/json" hidden><button id="guide">怎么用</button></div>
+  <div class="flow"><span id="state">内置示例</span><button id="save" class="line">保存工程</button><button id="export" class="primary">导出课件　↗</button></div>
+</header>
+<div id="notice" role="status" hidden></div>
+<div class="course">
+ <label class="titlefield"><span>课名</span><input id="lesson" maxlength="72" aria-label="课名"></label>
+ <label class="theme"><span>配色</span><select id="palette" aria-label="配色"></select></label>
+ <div class="history"><button id="undo" title="撤销" aria-label="撤销" disabled>↶</button><button id="redo" title="重做" aria-label="重做" disabled>↷</button></div>
+ <button id="edit-resources" class="line">课堂资料 <b id="mat-count"></b></button>
+ <button id="show" class="accent">▶　整课试放</button>
+</div>
+<main>
+ <aside class="rail">
+  <div class="rail-head"><h2>课页</h2><span id="amount"></span><button id="attach" aria-label="添加课页" title="添加课页">＋</button></div>
+  <nav aria-label="课页清单"></nav>
+  <button id="insert" class="line">＋　插入页型</button>
+ </aside>
+ <section class="bench">
+  <div class="preview-top"><div><span class="pulse"></span>投影预览</div><div id="preview-pos"></div><button class="text" id="here">从此页试放 ↗</button></div>
+  <div class="mat"><div class="stage"><iframe id="view" title="可操作的学生投影预览" allowfullscreen></iframe><div id="block" hidden></div></div></div>
+  <div class="strip"><button id="before" class="line">← 上一步</button><button id="refresh" class="text" title="试用中填写的文字不会写入工程">复位预览</button><button id="after" class="line">下一步 →</button></div>
+  <div id="teach"></div>
+  <footer><span>离线编辑 · 试放里的作答不写入工程</span><span><button id="math" class="text">试数学课</button><button id="example" class="text">恢复初始示例</button></span></footer>
+ </section>
+ <aside class="inspector">
+  <div class="bar"><button id="content" aria-pressed="true">学生画面</button><button id="teacher" aria-pressed="false">教师手卡</button></div>
+  <div id="form"></div>
+ </aside>
+</main>
+<dialog id="add" aria-labelledby="addname">
+ <div class="d-top"><div><span>选择学生要做的事</span><h2 id="addname">插入课页</h2></div><button data-close aria-label="关闭页型库">×</button></div>
+ <div class="body"><p>插入到当前页之后。每种页型都有一份可以立即改写的示例。</p><div id="kinds"></div></div>
+</dialog>
+<dialog id="outputs" aria-label="导出课件">
+ <div class="d-top"><h2>导出到本机</h2><button data-close aria-label="关闭导出">×</button></div>
+ <div class="body"><p id="export-status"></p><p id="template-check" hidden></p><div class="downloads">
+  <button id="download"><span>01</span><b>学生投影 .html</b><small>单个文件可离线播放，包含课堂交互，不含教师备注。</small></button>
+  <button id="printnotes"><span>02</span><b>教师手卡 .html</b><small>逐页问法、判断依据、备用办法。打开可以打印或另存 PDF。</small></button>
+  <button id="source"><span>03</span><b>可编辑工程 .json</b><small>保留全部文字、备注和已嵌入的媒体。下次用“打开工程”继续改。</small></button>
+  <button id="student-materials"><span>04</span><b>学生资料.html</b><small>给学生独立打开，带全文、素材和核对工具。外部链接仍需联网。</small></button></div>
+  <p id="how-many"></p><p class="fine">课堂上临时选择的视频、填写的答案和计时进度不会写入导出文件。请到下载目录打开确认。发布前复核素材和隐私。</p>
+ </div>
+</dialog>
+<dialog id="materials" aria-labelledby="rm-head">
+ <div class="d-top"><div><span>学生端　/　全课共用</span><h2 id="rm-head">课堂资料</h2></div><button data-close aria-label="关闭课堂资料">×</button></div>
+ <div class="rm-in">
+  <aside class="rm-list"><label for="rm-kind">选择要添加的材料</label><div class="rm-flex"><select id="rm-kind"></select><button id="rm-add" class="primary">＋ 添加</button></div>
+  <nav id="rm-nav" aria-label="已有资料"></nav>
+  <button class="line" id="rm-config">领用地址与二维码</button><p id="rm-mode"></p></aside>
+  <section id="rm-form" aria-label="资料内容"></section>
+ </div>
+ <div class="rm-foot"><p id="rm-status" role="status"></p><button id="rm-done" class="primary">完成编辑</button></div>
+</dialog>
+<dialog id="help" aria-label="使用方法">
+ <div class="d-top"><h2>从一个问题开始备课</h2><button data-close aria-label="关闭说明">×</button></div>
+ <div class="body">
+ <h3>1　先试一遍</h3><p>点“整课试放”。方向键翻步，目录跳页。转动模型用拖动或键盘，按 Tab 移出模型后翻页。Esc 先关闭内层弹窗。正式上课请单独打开导出的投影文件。</p>
+ <h3>2　改现有示例，或新建一节课</h3><p>从左边选一页，右边改标题、文字和配图，等预览刷新。点“插入页型”挑选新的教学动作。页的顺序可以上移、下移、复制和删除。撤销针对备课内容，试放中的选择不保存。</p>
+ <h3>3　写老师要问的话</h3><p>切到“教师手卡”，给本页留下等多久、学生先做什么、根据什么往下走、卡住怎么办。教师备注只进入手卡和工程。题目可带揭晓内容，学生文件不适合作为保密考卷。</p>
+ <h3>4　存一份能继续改的工程</h3><p>编辑只在当前窗口生效。还没填完也可以点“保存工程”下载未完稿。“从此页试放”会将未完成页暂时替换为待补说明，补齐后再整课试放和正式导出。重新打开这份工作台后用“打开工程”读入。浏览器可能把新版本文件名加上序号，也可能拦截下载。工作台只知道请求已发出。退出或换课前，务必在文件夹中确认拿到了最新工程。图片及视频会跟工程一起保存，请只使用可以展示的素材。临时选片只在这一轮试放中可用。</p>
+ <h3>5　把资料交到学生手里</h3><p>点「课堂资料」添加内容，选它出现在哪几页。练习单写清任务、给定条件、在哪做、要交哪种文件和纸笔办法。同一份原件可多次引用，学生可随时切到全课列表。先别放入答案和教师信息。工作台里的「拼写指令」可以直接引用，投影上现场改写不会更改原件。</p>
+ <p>默认单发「学生资料.html」。若已有班级可读的 HTTPS 地址，点「领用地址与二维码」试扫，学生权限验证后勾选展示。改内容后需重新核对。地址不会自动发布。</p>
+ <h3>6　别跳过排练</h3><p>把文字写短，按后排能读清的尺寸检查。尝试一次错误回答、一次断网播放和一次回退。图形加速失效会显示对应角度的静帧。视频能播放时，还可试“六帧拆解”，它会在本机从当前片段取六个时刻。选择“导出课件”，分别下载学生投影、教师手卡和配套的学生资料。</p>
+ <p class="fine">兼容现代桌面 Chrome / Edge。内置 3D 采用 Three.js r180，外形为原创教学示意。立体拆层是 CSS 图层。相机与月球车可切换，任意模型导入需定制开发。</p></div>
+</dialog>
+<dialog id="stage" aria-label="演示"><button id="closeplay" data-close>退出试放　×</button><iframe title="全课试放" allowfullscreen></iframe></dialog>
+<noscript>需要使用支持 JavaScript 的现代浏览器。</noscript>
+<script>@@MATERIALS@@</script><script>@@SCHEMA@@</script><script>@@PROGRAM@@</script>
+<script type="application/json" id="bundle">@@BUNDLE@@</script>
+<script type="application/json" id="sample">@@SAMPLE@@</script>
+<script type="application/json" id="math-data">@@MATH@@</script><script>@@DESK@@</script>
+</body></html>

@@ -1,0 +1,125 @@
+{
+  "hash": "#edit/1",
+  "area": "#letter-tool",
+  "title": "海报改稿：只改题字",
+  "icon": "lettering.svg",
+  "outcome": "题字小了一半，印章、船灯和红日都在原位。",
+  "steps": [
+    {
+      "label": "选对图层",
+      "text": "在右边点「题字」。看左边，选框应该只围住四个字。",
+      "alt": "改稿区左侧是海报，右侧可以选择题字或印章。",
+      "expect": "#letter-tool[data-pick-layer='']",
+      "pins": [
+        {
+          "target": "[data-layer-choice=title]",
+          "pad": 3
+        }
+      ],
+      "caption": "示范截图　·　点图看细节，下一页动手",
+      "avoid": [
+        ".lt-side h3",
+        ".lt-control",
+        "[data-layer-choice=stamp]"
+      ]
+    },
+    {
+      "label": "读原来的字号",
+      "text": "确认左上角出现绿框。字号是 64，要缩到一半，该选哪个数？",
+      "alt": "选中题字后，左上出现绿色选框，右侧字号显示 64。",
+      "click": [
+        "[data-layer-choice=title]"
+      ],
+      "expect": "#letter-tool[data-pick-layer=title]",
+      "pins": [
+        {
+          "target": ".lt-size",
+          "pad": 3
+        }
+      ],
+      "note": "绿框别圈住印章。",
+      "caption": "示范截图　·　点图看细节，下一页动手",
+      "avoid": [
+        ".art b",
+        ".lt-options",
+        "#lt-range"
+      ]
+    },
+    {
+      "label": "把字号减半",
+      "text": "点 32。看四个字缩到哪里，再看印章有没有跟着变小。",
+      "alt": "常用字号选了 32，题字已减半，印章的大小没有变。",
+      "click": [
+        ".lt-presets button:first-child"
+      ],
+      "expect": ".lt-presets button:first-child[aria-pressed=true]",
+      "pins": [
+        {
+          "target": ".lt-presets button:first-child",
+          "pad": 3
+        },
+        {
+          "target": ".art b",
+          "label": "题字缩小",
+          "side": "bottom",
+          "pad": 10
+        }
+      ],
+      "avoid": [
+        ".lt-size",
+        "#lt-range",
+        "#lt-before",
+        ".lt-options",
+        ".lt-head",
+        ".lt-presets"
+      ],
+      "caption": "示范截图　·　点图看细节，下一页动手"
+    },
+    {
+      "label": "切回原稿对照",
+      "text": "点「对照原稿」，再点「返回改稿」。眼睛盯住印章，看它有没有跳动。",
+      "alt": "对照原稿时，题字恢复为 64。右下按钮变为返回改稿。",
+      "click": [
+        "#lt-before"
+      ],
+      "expect": "#letter-tool[data-original]",
+      "pins": [
+        {
+          "target": "#lt-before",
+          "pad": 3
+        },
+        {
+          "target": ".art i",
+          "pad": 5,
+          "side": "left",
+          "label": "盯住印章"
+        }
+      ],
+      "caption": "示范截图　·　点图看细节，下一页动手",
+      "avoid": [
+        ".lt-presets",
+        "#lt-range",
+        "#lt-reset",
+        ".art b"
+      ]
+    },
+    {
+      "label": "请同伴核对",
+      "text": "请同伴指出一处改变和两处没变的地方。下一页换你改。",
+      "alt": "常用字号选了 32，题字已减半，印章的大小没有变。",
+      "click": [
+        "#lt-before"
+      ],
+      "expect": "#letter-tool:not([data-original]) .lt-presets button:first-child[aria-pressed=true]",
+      "caption": "示范截图　·　点图看细节，下一页动手",
+      "avoid": [
+        ".lt-size",
+        "#lt-range",
+        "#lt-before",
+        ".lt-options",
+        ".lt-head",
+        ".lt-presets"
+      ]
+    }
+  ]
+}

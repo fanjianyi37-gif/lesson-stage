@@ -1,0 +1,78 @@
+.qm .scene>.study{grid-template-columns:39% 56%;gap:5%;align-items:center}
+.study .picture{width:100%;min-width:0}
+.study .picture svg{width:100%;height:auto;overflow:visible;display:block;font-family:var(--sans);font-variant-numeric:tabular-nums}
+.study .picture .tick{font-size:23px;fill:var(--sub);font-weight:550}
+.study .picture .readout{font-weight:800;font-size:35px;fill:var(--ink)}
+.study .picture .cat{font-size:27px;font-weight:700;fill:var(--ink)}
+.study .picture .main-tick{font-size:28px;font-weight:800;fill:var(--accent)}
+.study .picture .gridline{stroke:var(--ink);stroke-opacity:.16;stroke-width:1.3}
+.study .picture .footline{stroke:var(--accent);stroke-width:3}
+.study .picture .mark{fill:var(--accent)}
+.study .picture .block{fill:var(--ink)}
+.study .picture .measure{stroke:var(--bg);stroke-width:1.25;opacity:.28}
+.study .picture .length{font-size:24px;font-weight:780;fill:var(--bg)}
+.study .explain{font-variant-numeric:tabular-nums}
+.study .scale-control{width:94%}
+.study .scale-control label{display:block;font-weight:680;font-size:var(--qm-key)}
+.study .scale-control output{display:inline-block;font:800 1.33em/1 var(--sans);color:var(--accent);text-align:center;min-width:1.3em}
+.study .scale-control input{accent-color:var(--accent);width:100%;height:2.75cqw;min-height:25px;margin:0;cursor:ew-resize;display:block}
+.study .ends{display:flex;justify-content:space-between;margin-top:.25em}
+.study .workings{margin:1.3cqw 0 1.05cqw;padding-top:.92cqw;border-top:1px solid var(--hair);color:var(--sub);line-height:1.58}
+.study .factor{font-weight:650;color:var(--ink)}
+.study .factor b{font-size:1.27em; color:var(--accent)}
+.study .message{border-left:.2em solid var(--accent);padding-left:.72em;min-height:3.15em;font-weight:600;font-size:var(--qm-body)}
+@media(max-aspect-ratio:6/5),(max-width:759px),(max-height:480px){
+ .qm .scene>.study{grid-template-columns:100%;gap:4cqw}
+ .study .picture{grid-row:1;max-width:570px;justify-self:center}
+ .study .scale-control{width:100%}
+ .study .workings{margin:1em 0 .8em;padding-top:.6em}
+ .study .scale-control input{min-height:36px}
+}
+.study .picture .match{stroke:var(--accent);stroke-dasharray:7 5;stroke-width:2}
+.study .picture .readout{stroke:var(--bg);stroke-width:7px;paint-order:stroke fill}
+#guess .question{margin-bottom:1.5cqw}
+#guess .question h3{font-size:max(19px,2.45cqw);line-height:1.48}
+#guess .response{min-height:14.4cqw}
+#guess .row{margin:1.2em 0 1em}
+#guess .equation{font-size:var(--qm-key);font-weight:740;margin-bottom:.45em}
+#guess .response .qm-link{margin-top:.8em}
+#guess .vote[aria-pressed=true]::before{content:'● ';font-weight:700}
+#library .picture{position:relative}
+#library .picture .mark{fill:var(--ink)}
+#library .picture .block{fill:var(--ink)}
+#library .chart-caption{position:absolute;top:.3em;right:1em;display:flex;gap:.75em;align-items:center;font-size:var(--qm-detail)}
+#library .chart-caption span{font-weight:700}
+#library .prompt{font-size:var(--qm-body);font-weight:750}
+#library .inputs{display:grid;gap:.55em;margin:.85em 0}
+#library .inputs label{display:grid;align-items:center;grid-template-columns:9.2em 3.25em auto;gap:.4em}
+#library .inputs input{width:100%;min-height:34px;line-height:1.55;color:var(--ink);padding:.06em;background:#ffdc6a;font:700 1.08em/1.5 var(--sans);text-align:center;border:0;border-bottom:2px solid var(--ink);border-radius:0}
+#library .inputs input:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+#library .inputs input[aria-invalid]{border-bottom:4px solid var(--warn);background:#fff0b5}
+#library .message{font-size:max(15px,1.65cqw);font-weight:600;margin-top:1.2em;min-height:4.65em}
+#library .message:empty{border-color:transparent}
+#library .action:hover{background:#32240c;color:#fff0c0}
+#library .qm-link{border-color:currentColor;font-weight:650}
+@media(max-aspect-ratio:6/5),(max-width:759px),(max-height:480px){
+ #guess .question{margin-bottom:1em}
+ #guess .row{margin:.8em 0}
+ #library .inputs label{grid-template-columns:9.1em 3em auto}
+ #library .message{font-size:var(--qm-body);margin-top:.8em}
+ #library .chart-caption{top:-.55em;right:0}
+}
+
+.study .picture .pointer{fill:var(--accent);font-size:25px;font-weight:760}
+.study .picture .divider{stroke:var(--bg);stroke-width:2;stroke-dasharray:6 5}
+#guess .picture .blind{fill:var(--ink)}
+#guess .question h3{min-height:2.96em}
+#guess .response .qm-link{font-size:max(14px,1.5cqw)}
+#guess .response .row{margin-top:0}
+#guess .response .message{font-size:max(16px,1.84cqw)}
+/* 允许自然滚动时避免进度线横穿练习按钮。 */
+@media(max-aspect-ratio:6/5),(max-width:759px),(max-height:480px){
+ .qm .qm-stroke{display:none}
+}
+
+/* Reserve a separate band for the controls on a 4:3 classroom display. */
+@media(min-width:760px) and (min-height:481px) and (min-aspect-ratio:6/5) and (max-aspect-ratio:5/3){
+ body.qm #q-stage{height:min(100dvh,66vw);aspect-ratio:auto}
+}

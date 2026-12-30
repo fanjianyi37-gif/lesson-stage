@@ -1,0 +1,110 @@
+/* The unmodified source is the anchor. --study-width sets the width of both
+   columns together. The cropped detail uses the exact rectangle of its pin. */
+.qm .scene > [data-observe] {
+  grid-template-columns:minmax(0,1fr) var(--study-width,52cqw);
+  gap:4.8cqw;
+}
+.qm [data-observe] .qm-track > button[aria-current] small {transition-delay:.12s}
+.qm .qm-study {
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:stretch;
+  position:relative; isolation:isolate;
+}
+.qm .qm-study .qm-target {display:block; padding:0; width:100%}
+.qm .qm-study .qm-target::before,.qm .qm-study .qm-target::after {
+  inset:calc(-1 * max(5px,.8cqw));
+}
+.qm .qm-study .qm-surface {display:block; width:100%; color:var(--accent)}
+.qm .qm-study .qm-surface > img {display:block; width:100%; height:auto; max-height:none}
+.qm .qm-study [data-pin][data-focus] {
+  border:none; box-shadow:0 0 0 max(2px,.22cqw) var(--accent),0 0 0 max(3px,.33cqw) #3923008f;
+  transform-origin:center; transform:scale(1.11); opacity:0;
+  transition:opacity .18s ease .09s,transform .25s ease .08s;
+}
+.qm .qm-study [data-pin][data-focus][data-open] {
+  transform:none; opacity:1;
+  transition:opacity .23s ease .21s,transform .37s var(--qm-cut) .21s;
+}
+.qm .qm-study svg.qm-pointer {
+  position:absolute; inset:0; width:100%; height:100%; pointer-events:none;
+  overflow:visible; z-index:3; max-width:none; width:116%;
+  clip-path:inset(-1% 100% -1% 0);opacity:0;
+  transition:clip-path .18s ease,opacity .12s;
+}
+.qm .qm-study .qm-pointer path {
+  fill:none; stroke:var(--accent); stroke-width:max(1.5px,.16cqw); stroke-linejoin:round;
+}
+.qm .qm-study .qm-pointer[data-open] {
+  clip-path:inset(-1% 0 -1% 0); opacity:1;
+  transition:clip-path .25s var(--qm-cut) .41s,opacity .1s .41s;
+}
+.qm .qm-details {margin-left:16%; min-width:0; position:relative}
+.qm .qm-details > [data-detail] {
+  position:absolute; width:100%; top:50%; left:0; text-align:center;
+  visibility:hidden; opacity:0; transform:translateY(-50%) scale(.96);
+  transition:opacity .17s,transform .21s var(--qm-cut),visibility 0s .21s;
+}
+.qm .qm-details > [data-detail][data-open] {
+  visibility:visible; opacity:1; transform:translateY(-50%);
+  transition:opacity .3s .54s,transform .38s var(--qm-cut) .54s,visibility 0s;
+}
+.qm .qm-details > p[data-detail] {
+  color:var(--sub); font-size:var(--qm-body); line-height:1.6;
+  transform:translateY(-50%); transition-delay:0s,0s,.18s;
+}
+.qm .qm-details > p[data-detail][data-open] {transition-delay:.23s,0s,0s}
+.qm .qm-details .qm-crop {
+  width:min(100%,calc(var(--crop-ratio,1) * var(--crop-max,24cqw)));
+  margin-right:auto; aspect-ratio:var(--crop-ratio,1); background-repeat:no-repeat;
+  box-shadow:0 0 0 1px var(--hair);
+}
+.qm .qm-details figcaption {
+  position:absolute; top:calc(100% + .72em); width:100%; font-size:var(--qm-body);
+  line-height:1.36; color:var(--sub); font-weight:550; opacity:0;
+  transition:opacity .13s;
+}
+.qm .qm-details [data-open] figcaption {opacity:1; transition:opacity .28s .73s}
+
+/* The first figure is initially centred in the complete picture area.
+   Only the second figure fades in. Closing reverses the sequence. */
+.qm .scene > [data-compare] {
+  grid-template-columns:var(--pair-width,53.2cqw) minmax(0,1fr); gap:4.8cqw;
+}
+.qm .qm-pair {
+  --comparison-gap:var(--pair-gap,2.8cqw);
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--comparison-gap);
+  align-items:center; min-width:0;
+}
+.qm .qm-pair > :first-child {
+  transform:translateX(calc(50% + var(--comparison-gap) / 2));
+  transition:transform .55s var(--qm-cut) .16s;
+}
+.qm [data-both] > .qm-pair > :first-child {transform:none; transition-delay:0s}
+.qm .qm-pair > :nth-child(2) {
+  opacity:0; visibility:hidden; transform:translateX(7%);
+  transition:opacity .19s,transform .23s ease,visibility 0s .23s;
+}
+.qm .qm-pair > :nth-child(2)[data-open] {
+  opacity:1; visibility:visible; transform:none;
+  transition:opacity .4s .28s,transform .55s var(--qm-cut) .28s,visibility 0s;
+}
+.qm .qm-pair figcaption {
+  text-align:center; font-size:var(--qm-detail); font-weight:650;
+  color:var(--sub); margin-top:.55cqw; line-height:1.28;
+}
+.qm .qm-comparison {align-self:stretch; padding-top:6cqw; min-width:0}
+.qm .qm-comparison > div {border-left:max(2px,.19cqw) solid var(--accent); padding-left:1.65cqw}
+.qm .qm-comparison p {color:var(--sub); font-size:var(--qm-body); line-height:1.62; margin-top:.65em}
+.qm .qm-comparison button {margin-top:1.2em}
+.qm .scene [data-compare] .qm-comparison > .q-show {animation:none}
+
+@media(max-aspect-ratio:6/5),(max-width:759px),(max-height:480px) {
+  .qm .scene > [data-observe],.qm .scene > [data-compare] {grid-template-columns:minmax(0,1fr); gap:5.3cqw}
+  .qm .qm-study {grid-row:1; margin:1cqw auto; width:min(100%,656px); --crop-max:min(41cqw,300px)}
+  .qm .qm-details > p[data-detail],.qm .qm-details figcaption {font-size:clamp(14px,3.75cqw,22px)}
+  .qm .qm-pair {--comparison-gap:var(--pair-gap,4cqw); width:min(100%,680px); margin:auto}
+  .qm .qm-pair figcaption {margin-top:1.5cqw}
+  .qm .qm-comparison {padding:0}
+  .qm .qm-comparison > div {padding-left:3.3cqw}
+  .qm .qm-comparison p {margin-top:.45em}
+  .qm .qm-comparison button {margin-top:.8em}
+}

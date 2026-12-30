@@ -1,0 +1,61 @@
+<section class="scene" id="guess" data-brand="读懂柱状图" data-part="运动会" data-label="看图猜人数" data-steps="2">
+  <h2>乙班的报名人数，是甲班的<em>两倍</em>吗？</h2>
+  <div class="qm-body study">
+    <div class="explain">
+      <div class="question">
+        <p class="eyebrow">校运动会　／　报名统计</p>
+        <h3 data-only="1">先遮住刻度。<br/>你会怎样判断？</h3>
+        <h3 data-only="2"><span id="response-title">揭开刻度，看看人数。</span></h3>
+      </div>
+      <div class="response" data-only="1">
+        <div class="row"><button class="quiet vote" aria-pressed="false">是两倍</button><button class="quiet vote" aria-pressed="false">无法确定</button></div>
+        <button class="action" data-next>揭开刻度　→</button>
+      </div>
+      <div class="response" data-only="2">
+        <p class="equation">52 − 48 = <em>4 人</em></p>
+        <p class="message">乙班只多了 4 人。为什么右边的柱子却有左边的两倍高？</p>
+        <button class="qm-link" data-next>查一查柱子从哪里开始　→</button>
+      </div>
+    </div>
+    <div class="picture" id="opening"></div>
+  </div>
+</section>
+
+<section class="scene" id="scale" data-part="运动会" data-label="同一张报名表" data-steps="2">
+  <h2>只改<em>纵轴起点</em>，两根柱子会怎样？</h2>
+  <div class="qm-body study">
+    <div class="explain">
+      <div class="scale-control">
+        <label for="origin">拖动起点 <output id="origin-val" for="origin"></output> 人</label>
+        <input id="origin" type="range" min="0" max="44" step="1" value="44"/>
+        <div class="ends"><button id="zero" class="quiet">从 0 画</button><button id="cut" class="quiet">从 44 画</button></div>
+      </div>
+      <div class="workings">
+        <p id="len-a"></p><p id="len-b"></p>
+        <p class="factor">乙柱高 ÷ 甲柱高 <b id="factor"></b></p>
+      </div>
+      <p class="message" id="why" aria-live="polite"></p>
+    </div>
+    <div class="picture" id="sandbox"></div>
+  </div>
+</section>
+
+<section class="scene" id="library" data-part="图书馆" data-label="改一张借阅图" data-tone="action">
+  <h2>两周的借阅量，怎样画才好比？</h2>
+  <div class="qm-body study">
+    <form id="task" class="explain" novalidate>
+      <p class="prompt">先算原图的柱高，再改图比总数。</p>
+      <div class="inputs">
+        <label>原图右柱是左柱的 <input id="multiplier" type="text" inputmode="decimal" autocomplete="off" maxlength="6" aria-label="原图右柱是左柱的几倍"/> 倍</label>
+        <label>第二周实际多借出 <input id="extra" type="text" inputmode="numeric" autocomplete="off" maxlength="5" aria-label="第二周多借出几册"/> 册</label>
+        <label>把纵轴起点改成 <input id="solution" type="text" inputmode="numeric" autocomplete="off" maxlength="5" aria-label="用柱高比总数的纵轴起点"/> 册</label>
+      </div>
+      <div class="row"><button class="action" type="submit">改图并核对</button><button class="quiet" type="button" id="retry">重来</button></div>
+      <p class="message" id="verdict" aria-live="polite"></p>
+    </form>
+    <div class="picture">
+      <div id="books-chart"></div>
+      <div class="chart-caption"><span id="chart-state">原图</span><button type="button" class="qm-link" id="compare" hidden>再看原图</button></div>
+    </div>
+  </div>
+</section>

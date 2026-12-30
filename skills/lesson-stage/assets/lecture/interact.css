@@ -1,0 +1,162 @@
+/* Movement belongs to an object. The shell is a constant frame of reference. */
+body.qm{
+ --qm-write:"Lecture Brush","Kaiti SC","STKaiti","KaiTi","Songti SC",serif;
+ --qm-num:"Lecture Figures","DIN Condensed",Impact,var(--sans)
+}
+.qm .scene [data-ink],.qm .scene .qm-brush{font-family:var(--qm-write);font-weight:400;font-synthesis:none}
+.qm .qm-stroke .qm-rider{position:absolute;inset:0;display:block;transform:translate3d(clamp(14px,var(--qp),calc(100% - 15px)),0,0);transition:transform .7s var(--qm-cut)}
+.qm .qm-stroke .qm-rider .qm-stepper{left:0;transition:none;bottom:2.6px;width:clamp(20px,2.06vw,37px);filter:drop-shadow(0 0 4px #ffc2007c)}
+.qm .qm-legend{left:0;top:0}
+.qm .scene:not(.qm-outgoing)[hidden]{content-visibility:hidden}
+@media(min-width:760px) and (min-height:481px) and (aspect-ratio > 6/5){
+ body.qm #q-stage>.scene[hidden].qm-outgoing{display:flex!important;pointer-events:none!important;user-select:none}
+ body.qm .scene.qm-outgoing *{pointer-events:none!important;animation-play-state:paused!important}
+ .qm .scene.qm-outgoing{will-change:opacity,transform}
+ /* Controls stay legible when bright artwork travels behind the rails. */
+ body.qm .q-head:before,body.qm .q-foot:before{content:"";position:absolute;z-index:-1;inset:-3cqw -5.15cqw -2.6cqw;pointer-events:none;opacity:0;background:linear-gradient(var(--bg) 12%,color-mix(in srgb,var(--bg) 88%,transparent) 63%,transparent);transition:opacity .16s linear}
+ body.qm .q-foot:before{transform:scaleY(-1)}
+ body.qm.qm-cover-turn .q-head:before,body.qm.qm-cover-turn .q-foot:before{opacity:1}
+ .qm .qm-stroke{overflow:clip;overflow-clip-margin:52px}
+ .qm .scene[data-look=cinema]{background:radial-gradient(ellipse at 52% 45%,#241b14 0%,#110e0b 58%,#0e0c09 100%)}
+ body.qm.qm-fixed-rail #q-stage{height:min(100dvh,calc((100vw - var(--qm-rail)) * .69));aspect-ratio:auto}
+ body.qm.qm-fixed-rail #q-stage>.scene{padding-top:clamp(6.55cqw,12vh,9cqw);padding-bottom:clamp(5.7cqw,10vh,7.4cqw)}
+ body.qm.qm-fixed-rail :is(.qm-stroke){display:block}
+ .qm .q-foot{bottom:max(24px,1.84cqw)}
+ .qm .scene .qm-skip{bottom:max(25px,2.18cqw)}
+}
+@media(min-width:1100px) and (aspect-ratio > 6/5) and (min-height:601px){
+ .qm.qm-fixed-rail #q-pages{font:400 max(14px,1.36cqw)/1 var(--qm-num);letter-spacing:.045em}
+}
+.qm .scene .qm-track > button[aria-current] small{transition-delay:0s,.12s,.06s}
+.qm .scene .qm-track > button[aria-current] b{position:relative}
+.qm .scene .qm-track small{transition-timing-function:var(--qm-cut),ease,ease}
+.qm .scene .qm-track > button:before{font-weight:400;letter-spacing:.02em}
+.qm .scene .qm-track > button[aria-current]:before{color:var(--accent)}
+.qm .scene .qm-track>button{font-weight:570}
+.qm .scene .qm-track button:focus-visible{outline-offset:0}
+.qm .scene .qm-track button:hover b{color:var(--ink)}
+.qm .scene [data-model][data-ready=loading]+button+.qm-static-label{visibility:hidden}
+.qm .scene .qm-air,.qm .scene .qm-air span{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.qm .scene .qm-air{transition:transform .95s ease-out;inset:-18px;z-index:0}
+.qm .scene .qm-air svg{position:absolute;top:-10%;width:100%;height:120%;max-width:none;animation:qm-wind 26s ease-in-out infinite alternate}
+.qm .scene .qm-air span:nth-child(2) svg{animation-duration:18s;animation-delay:-9s}
+.qm .scene .qm-air span:nth-child(3) svg{animation-duration:12s;animation-delay:-4s}
+@keyframes qm-wind{from{transform:translate3d(-.5%,8%,0);opacity:.48}to{transform:translate3d(.46%,-8%,0);opacity:.93}}
+.qm .scene .qm-arc[data-explore]{aspect-ratio:1;position:relative;isolation:isolate}
+.qm .qm-arc[data-explore]:before,.qm .qm-arc[data-explore]:after{display:none}
+.qm .qm-arc[data-explore] .qm-dial{position:absolute;inset:0;display:block;pointer-events:none;color:#e3c58b;opacity:.39}
+.qm .qm-wheel{transform-origin:center;animation:qm-spin 90s linear infinite}
+@keyframes qm-spin{to{transform:rotate(1turn)}}
+.qm .scene .qm-arc[data-explore] .qm-axis{position:relative;display:grid;place-items:center;aspect-ratio:1;background:var(--qm-ivory);padding:0;width:21%;min-width:0;color:#141108;outline:1px solid #fff7;outline-offset:.26em;border-radius:50%}
+.qm .scene .qm-arc[data-explore] .qm-axis:before{content:"";position:absolute;inset:-16%;border-radius:50%;border:1px solid #ffd37177;box-shadow:0 0 1em #ffd74729;animation:qm-bloom 3s ease-in-out infinite alternate}
+@keyframes qm-bloom{from{transform:scale(.96);opacity:.3}to{transform:scale(1.1);opacity:.98}}
+.qm .scene .qm-arc[data-explore] .qm-axis :is(svg,img){width:67%;height:67%}
+.qm .scene .qm-arc[data-explore] button{border-radius:24%;width:15.3%;min-width:46px;height:auto;aspect-ratio:1;background:linear-gradient(147deg,#fffffa,#eae6db);color:#241d10;box-shadow:0 .35em .55em #0006,inset 1px 1px 2px #fff;border:0;z-index:2;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:.05em;line-height:1}
+.qm .scene .qm-arc[data-explore] button :is(svg,img){color:var(--icon-ink,#573619);width:52%;height:52%;margin:0}
+.qm .scene .qm-arc[data-explore] button small{font:650 max(12px,1.06cqw)/1.1 var(--sans)}
+.qm .scene .qm-arc[data-explore] button[aria-pressed=true]{background:#fff;box-shadow:0 0 0 .12em var(--accent),0 0 1.6em #f8b71544;transform:translate(-50%,-50%) scale(1.1) rotate(-4deg)}
+.qm .qm-arc[data-explore] .qm-ray{height:1.5px;transition-duration:.34s;background:linear-gradient(90deg,#ffc20044,#ffc200b8);box-shadow:none}
+.qm .qm-arc[data-explore] .qm-ray i{position:absolute;inset:0;animation:qm-pulse 1.1s linear infinite}
+.qm .qm-arc[data-explore] .qm-ray i:before{content:"";width:.39em;height:.39em;display:block;position:absolute;top:50%;transform:translateY(-50%);border-radius:50%;background:#fff2ba;box-shadow:0 0 .7em #ffb904,0 0 .25em #ffb904}
+@keyframes qm-pulse{from{transform:translateX(22%);opacity:0}35%,80%{opacity:1}to{transform:translateX(90%);opacity:0}}
+.qm .scene .qm-fieldmap{display:block;margin:0;position:relative}
+.qm .scene .qm-fieldmap .qm-chapter{position:absolute;top:2%;left:0;z-index:1;pointer-events:none;gap:1.4cqw}
+.qm .qm-fieldmap .qm-chapter .qm-figure{font-size:10.6cqw;letter-spacing:.015em;font-weight:400;opacity:.92}
+.qm .scene .qm-fieldmap .qm-chapter h2{font-size:4.25cqw;letter-spacing:.02em}
+.qm .scene .qm-fieldmap [data-explore]{position:absolute;top:50%;left:50%;width:42.5cqw;transform:translate(-50%,-47%)}
+.qm .scene .qm-fieldmap .qm-caption{position:absolute;width:23.45cqw;top:var(--focus-y,50%);right:-.4cqw;transform:translateY(-50%);text-align:left;background:#0a0907e8;border:1px solid #dfae5538;border-radius:.28cqw;padding:1.08cqw 1.35cqw;box-shadow:0 1em 1.3em #0004}
+.qm .scene .qm-fieldmap .qm-caption[data-side=left]{right:auto;left:-.4cqw;text-align:right}
+.qm .qm-fieldmap .qm-caption h3{font-size:2.12cqw}
+.qm .scene .qm-fieldmap .qm-caption p{font-size:max(15px,1.57cqw);margin:.6em 0;color:var(--sub);line-height:1.56;text-wrap:pretty}
+.qm .scene .qm-fieldmap .qm-caption .qm-link{color:var(--accent);font-size:max(14px,1.5cqw);line-height:1.6;padding-inline:0}
+@media(max-aspect-ratio:6/5),(max-width:759px),(max-height:480px){
+ .qm .scene .qm-fieldmap{display:flex;flex-direction:column;justify-content:center;align-items:stretch;gap:2.5vh;flex:1}
+ .qm .scene .qm-fieldmap .qm-chapter{position:static;align-items:center;gap:1em}
+ .qm .scene .qm-fieldmap .qm-chapter .qm-figure{font-size:clamp(46px,11cqw,88px)}
+ .qm .scene .qm-fieldmap .qm-chapter h2{font-size:clamp(25px,6cqw,44px)}
+ .qm .scene .qm-fieldmap [data-explore]{width:clamp(220px,min(77cqw,40dvh),395px);position:relative;inset:auto;transform:none;margin:0 auto}
+ .qm .scene .qm-fieldmap .qm-caption,.qm .scene .qm-fieldmap .qm-caption[data-side=left]{position:relative;inset:auto;transform:none;width:100%;text-align:left;border:0;border-top:1px solid #efca6e55;padding:.75em 0;background:none;box-shadow:none;min-height:9em}
+ .qm .qm-fieldmap .qm-caption h3{font-size:clamp(21px,5cqw,32px)}
+ .qm .qm-fieldmap .qm-caption small{float:right}
+ .qm .scene .qm-fieldmap .qm-caption .qm-link{font-size:16px}
+ .qm .scene .qm-fieldmap .qm-caption p{margin:.45em 0;font-size:clamp(16px,3.2cqw,22px)}
+}
+.qm .scene [data-take]{animation:qm-in-focus .4s var(--qm-cut) both}
+.qm .scene[data-travel] [data-take]{opacity:.1;animation:none}
+.qm .scene[data-travel]:not([data-returning]) [data-after-take]{visibility:hidden}
+.qm .scene:not([data-travel]) [data-after-take]{animation:qm-in .39s var(--qm-cut) .11s backwards}
+@keyframes qm-in-focus{from{opacity:0;transform:scale(.975)}to{opacity:1;transform:none}}
+.qm .scene .qm-road[data-flow]:after{animation:qm-current 3.6s cubic-bezier(.47,0,.48,1) 1.6s infinite;left:calc(50% / var(--qm-stations,5));width:calc(100% - 100% / var(--qm-stations,5));height:1px;box-shadow:none;background:transparent;transform:none}
+@keyframes qm-current{0%{transform:translateX(0);opacity:0}5%,94%{opacity:1}100%{transform:translateX(100%);opacity:0}}
+
+/* The photograph and the halftone share an aperture. */
+.qm .qm-environment{position:absolute;inset:0;display:block;pointer-events:none;object-fit:cover;width:100%;height:100%;z-index:-1}
+.qm .qm-plate .qm-no-sampling{position:absolute;inset:0;display:grid;place-items:center;color:#f5f1e8;text-align:center;font-size:max(16px,1.58cqw);padding:1em}
+.qm .qm-plate{position:absolute;pointer-events:none;z-index:-1}
+.qm .qm-plate img,.qm .qm-plate canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;display:block;margin:0;object-fit:contain;opacity:0}
+.qm .qm-plate canvas{opacity:1}
+.qm .qm-plate img:first-child{filter:grayscale(1)}
+.qm .qm-flash{position:absolute;pointer-events:none;width:32cqw;aspect-ratio:1;opacity:0;transform:translate(-50%,-50%);background:radial-gradient(closest-side,#fff4c8,#ffc97855 15%,#dd8c3719 47%,transparent)}
+.qm .qm-observation{z-index:2}
+/* On solid black, the oversized shadow only taxes the cover push. */
+.qm .qm-dark-margin .qm-observation{text-shadow:none}
+.qm .qm-dark-margin .qm-observation:before{display:none}
+.qm .scene .qm-observation .q-show{animation-delay:.16s}
+.qm .scene .qm-road[data-flow]{overflow:hidden}
+.qm .scene .qm-road[data-flow]:after{background:radial-gradient(circle at .67em center,#fff8cf .08em,#ffc400 .18em,#ffa60040 .32em,transparent .65em);height:1.5em;top:.37em;border-radius:0}
+.qm .scene .qm-road[data-flow]>span:before{font-size:.78em;width:1.75em;height:1.75em;font-weight:400;letter-spacing:.03em}
+.qm .scene .qm-road[data-flow]:before{top:.68em}
+.qm .scene .qm-road[data-flow]:after{top:-.07em}
+.qm .scene .qm-road[data-flow]>span{font-size:inherit;font-weight:800}
+@media(max-aspect-ratio:6/5),(max-width:759px),(max-height:480px){
+ .qm .scene .qm-road[data-flow]:after{content:none}
+ .qm .scene .qm-road[data-flow]>span:before{font-size:.88em}
+}
+@media(prefers-reduced-motion:reduce){
+ .qm .scene .qm-air,.qm .scene .qm-flash{display:none}
+}
+
+.qm .scene .qm-mark{display:inline-block;color:var(--on-accent);background:var(--accent);line-height:1.09;padding:0 .12em .06em;clip-path:polygon(0 5%,12% 2%,33% 8%,54% 2%,70% 6%,100% 0,99% 25%,100% 56%,99% 97%,65% 94%,52% 100%,28% 94%,0 100%,1% 77%)}
+.qm .qm-arc[data-explore] .qm-ray:after{display:none}
+.qm .scene .qm-fieldmap .qm-arc[data-explore] button:hover{color:#17130c}
+.qm .scene .qm-track>button small{font-weight:490}
+.qm .scene .qm-track button[aria-current]>b,.qm .scene .qm-road span,.qm .scene h2:not([data-ink],.qm-brush){-webkit-text-stroke:.016em currentColor}
+.qm .scene h2:not([data-ink],.qm-brush) em{-webkit-text-stroke:.016em currentColor}
+.qm .scene .qm-road small{-webkit-text-stroke:0}
+
+/* A camera has a direction even when its silhouette is exactly end-on. */
+.qm .qm-camera>.qm-sight{position:absolute;left:50%;top:50%;width:285%;height:78%;transform-origin:0 50%;background:linear-gradient(90deg,#ffc20000,#ffce3e70 30%,#ffe1a101);clip-path:polygon(0 46%,100% 0,100% 100%,0 54%);z-index:-1}
+.qm .qm-camera>.qm-view-back{display:block;position:absolute;inset:0}
+.qm .qm-camera svg{transform-origin:50% 50%}
+.qm .scene.qm-outgoing .qm-skip{visibility:hidden}
+.qm .scene[data-look=cover].q-in{animation:none}
+.qm .scene .qm-standard{padding:.8em 1.16em;background:#21190f;color:#fff4d8;line-height:1.45}
+.qm .scene .qm-standard small{display:block;color:var(--qm-gold);letter-spacing:.12em;font-size:max(14px,1.28cqw);margin-bottom:.2em}
+.qm .scene .qm-standard p{font-size:max(19px,2.08cqw)}
+
+.qm .scene [data-caution]{display:flex;align-items:center;gap:.45em;color:var(--accent);font-size:max(18px,2.02cqw);line-height:1.34;animation:qm-in .42s .41s var(--qm-cut) backwards}
+.qm .scene [data-caution] svg{width:1.39em;flex:none;transform:translateY(-.22em)}
+.qm .scene [data-caution] path{stroke-dasharray:1;animation:qm-note .55s .38s ease-in-out both}
+@keyframes qm-note{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+
+/* A contact sheet for continuous passes. The reference views stay still.
+   Rows only light within 18 degrees of a photographed position. */
+.qm [data-glide-views]{position:relative}
+.qm [data-touring] [data-take]{visibility:hidden}
+.qm .qm-glide-views{
+ position:absolute;inset:0;display:grid;grid-auto-rows:minmax(0,1fr);gap:3%;
+ color:var(--sub);pointer-events:none;padding:.3em;animation:qm-in-focus .22s var(--qm-cut) both
+}
+.qm .qm-glide-views>div{min-height:0;display:grid;align-items:center;grid-template-columns:56% auto;gap:5%;padding:.06em 0 .06em .6em;transition:color .19s,background-color .19s;position:relative}
+.qm .qm-glide-views>div:before{content:"";position:absolute;left:0;height:80%;width:2px;background:var(--accent);opacity:0;transition:opacity .22s}
+.qm .qm-glide-views>div[data-near]{color:var(--accent);background:linear-gradient(90deg,#ffbd171d,transparent)}
+.qm .qm-glide-views>div[data-near]:before{opacity:1}
+.qm .qm-glide-views img{width:100%;height:100%;min-height:0;object-fit:contain;opacity:.78;transition:opacity .19s}
+.qm .qm-glide-views [data-near] img{opacity:1}
+.qm .qm-glide-views span{font-weight:650;font-size:clamp(16px,1.8cqw,36px)}
+@media(max-aspect-ratio:6/5),(max-width:759px),(max-height:480px){
+ .qm .qm-glide-views{padding:0;grid-auto-flow:column;grid-template-rows:100%;grid-auto-columns:minmax(0,1fr)}
+ .qm .qm-glide-views>div{padding:.4em .2em;grid-template-rows:minmax(0,1fr) auto;grid-template-columns:1fr;text-align:center}
+ .qm .qm-glide-views>div:before{width:75%;height:2px;top:0;left:12.5%}
+ .qm .qm-glide-views>div[data-near]{background:linear-gradient(180deg,#ffbd171d,transparent)}
+}

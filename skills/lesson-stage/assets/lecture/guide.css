@@ -1,0 +1,373 @@
+/* Steps occupy one column. The heading and source picture have independent anchors.
+   A stroke is painted *per line*. Neither an absolute badge nor a text mask. */
+.qm {
+ --qm-stroke:url("data:image/svg+xml,__STROKE__");
+ --qm-dark-stroke:url("data:image/svg+xml,__DARK_STROKE__");
+}
+.qm .scene .qm-track[data-walk]{
+ --row-size:max(15px,1.56cqw);--now-size:max(20px,2.29cqw);--explain:max(15px,1.67cqw);
+ --number:max(25px,2.605cqw);--brush:var(--qm-stroke);--print:#161005;
+ justify-content:flex-start;min-width:0;align-self:start;
+}
+.qm .scene[data-tone=action] .qm-track[data-walk]{--brush:var(--qm-dark-stroke);--print:#ffca15}
+.qm .scene .qm-track[data-walk] > button[data-go]{
+ display:grid;grid-template-columns:max(2.52em,4.38cqw) minmax(0,1fr);grid-template-rows:auto auto;
+ align-items:start;justify-items:stretch;position:relative;min-width:0;
+ font-size:var(--row-size);line-height:1.32;text-align:left;opacity:1;
+ border:0;border-top:1px solid color-mix(in srgb,var(--ink) 10%,transparent);
+ padding:max(5px,.65cqw) 0 max(5px,.65cqw) max(10px,1.56cqw);
+ color:color-mix(in srgb,var(--ink) 56%,var(--bg));
+ background:transparent;cursor:pointer;
+ transition:color .32s var(--qm-cut),padding .45s var(--qm-cut);
+}
+.qm .scene .qm-track[data-walk] > button[data-go]:last-child,
+.qm .scene .qm-track[data-walk=sequence] > button[aria-current]{box-shadow:0 1px color-mix(in srgb,var(--ink) 10%,transparent)}
+.qm .scene .qm-track[data-walk] > button[data-go]:disabled{cursor:default;opacity:1}
+.qm .scene .qm-track[data-walk] > button[data-go]::before{
+ grid-column:1;grid-row:1;align-self:start;
+ content:attr(data-number);font:400 var(--row-size)/1.2 var(--qm-num);
+ color:color-mix(in srgb,var(--ink) 30%,var(--bg));letter-spacing:.01em;
+ transition:font-size .44s var(--qm-cut),color .28s ease;
+}
+.qm .scene .qm-track[data-walk] > button[aria-current]::before{
+ font-size:var(--number);line-height:1.07;color:var(--accent);-webkit-text-stroke:.02em currentColor;transform:scale(1.02,.934);transform-origin:0 35%;
+}
+.qm .scene .qm-track[data-walk] > button[aria-current][data-go]{
+ color:var(--accent);padding-block:max(8px,1.1cqw)
+}
+.qm .scene .qm-track[data-walk] > button[aria-current]::after{
+ content:"";display:block;position:absolute;left:0;top:max(7px,1.02cqw);bottom:max(7px,1.02cqw);
+ width:max(2.5px,.269cqw);border-radius:3px;background:var(--accent);transform-origin:50% 0;
+ animation:qm-rule-in .48s var(--qm-cut) both
+}
+@keyframes qm-rule-in{from{transform:scaleY(.2);opacity:.5}to{transform:scaleY(1);opacity:1}}
+.qm .scene .qm-track[data-walk] > button[data-go] > b{
+ grid-column:2;grid-row:1;min-width:0;font-size:var(--row-size);font-weight:780;line-height:1.32;-webkit-text-stroke:.025em currentColor;
+ text-wrap:pretty;overflow-wrap:anywhere;transition:font-size .39s var(--qm-cut);color:inherit;
+}
+.qm .scene .qm-track[data-walk] > button[data-go] > b i{font-style:normal;display:inline}
+.qm .scene .qm-track[data-walk] > button[aria-current] > b{
+ font-size:calc(var(--now-size) * .987);font-weight:835;line-height:1.28;text-wrap:balance
+}
+.qm .scene .qm-track[data-walk] > button[aria-current] > b i,
+.qm .scene .qm-mark{
+ display:inline;-webkit-box-decoration-break:clone;box-decoration-break:clone;
+ padding:0 .208em .01em;background:var(--brush,var(--qm-stroke)) no-repeat 50% 64%/100% 81%;
+ color:var(--print,#171106);clip-path:none;-webkit-text-stroke:.015em currentColor
+}
+.qm .scene .qm-track[data-walk=browse] > button[data-go]:not([aria-current]):is(:hover,:focus-visible){color:var(--ink)}
+.qm .scene .qm-track[data-walk=browse] > button[data-go]:not([aria-current]):is(:hover,:focus-visible)::before{color:var(--sub)}
+.qm .scene .qm-track[data-walk] > button[data-go] small{
+ grid-row:2;grid-column:2;display:grid;grid-template-rows:0fr;opacity:0;padding:0;
+ font-size:var(--explain);font-weight:475;line-height:1.5;color:var(--sub);max-height:none;
+ transition:grid-template-rows .44s var(--qm-cut),opacity .19s ease,padding-top .43s var(--qm-cut)
+}
+.qm .scene .qm-track[data-walk] > button[data-go] small>.qm-say{min-height:0;overflow:hidden;display:block}
+.qm .scene .qm-track[data-walk] > button[aria-current] small{
+ grid-template-rows:1fr;opacity:1;padding-top:.5em;transition-delay:0s,.13s,0s
+}
+.qm .scene .qm-track[data-walk] > button[data-go][data-future]{
+ display:none!important;pointer-events:none;visibility:hidden;opacity:0
+}
+.qm .scene .qm-track[data-walk=sequence] > button[data-go][aria-current]{animation:qm-arrive .38s var(--qm-cut) both}
+@keyframes qm-arrive{from{opacity:.06;transform:translateY(.32em)}to{opacity:1;transform:none}}
+.qm .scene .qm-track[data-walk] > button[data-go]:focus-visible{outline-offset:-2px}
+.qm .qm-pass{
+ display:grid;grid-template-columns:auto 1fr;gap:.95cqw;align-items:center;margin-top:1.15cqw;
+ color:var(--ink);font-size:max(15px,1.6cqw);line-height:1.5;font-weight:550;
+ animation:qm-in .34s .42s var(--qm-cut) backwards
+}
+.qm .qm-pass strong{font-size:max(13px,1.16cqw);letter-spacing:.12em;color:var(--accent);white-space:nowrap;border-bottom:1.5px solid currentColor}
+.qm .qm-choice-tip{font-size:max(14px,1.115cqw);line-height:1.55;color:var(--dim);margin-top:1.05cqw}
+.qm .qm-track[data-walk=browse] + .qm-choice-tip{margin-top:1cqw}
+.qm .scene .qm-target:not([data-frame=plain],[data-frame=none])::before,
+.qm .scene .qm-target:not([data-frame=plain],[data-frame=none])::after{
+ --arm:clamp(15px,2.02vw,42px);--thick:clamp(2px,.18vw,3.8px);
+ --bar:linear-gradient(currentColor,currentColor);pointer-events:none;
+ background:var(--bar) left top/var(--arm) var(--thick) no-repeat,var(--bar) left top/var(--thick) var(--arm) no-repeat,
+            var(--bar) right top/var(--arm) var(--thick) no-repeat,var(--bar) right top/var(--thick) var(--arm) no-repeat
+}
+.qm .scene .qm-target:is([data-frame=plain],[data-frame=none])::before,
+.qm .scene .qm-target:is([data-frame=plain],[data-frame=none])::after{content:none}
+.qm .qm-study .qm-target::before,.qm .qm-study .qm-target::after,
+.qm .qm-guide .qm-target::before,.qm .qm-guide .qm-target::after{
+ inset:clamp(-11px,-.535vw,-5px);z-index:4
+}
+.qm .qm-study .qm-target>.qm-surface > img,.qm .qm-guide .qm-target:not([data-frame=none]){
+ border-radius:clamp(5px,.66vw,15px);box-shadow:0 0 0 1px #f4f1e935,0 1.05vw 3vw #0008
+}
+/* The work surface can change aspect ratio. Its parent never follows the text stack. */
+body.qm #q-stage>.scene[data-guide]{
+ --height:56.25cqw;--head-gap:clamp(6.45cqw,calc(var(--height)*.34 - 12.5cqw),10.2cqw);
+ --tail-gap:clamp(6.25cqw,calc(var(--height)*.28 - 9.2cqw),10cqw);
+ --g-column:26.05cqw;--g-gutter:2.67cqw;
+ padding:var(--head-gap) 4.15cqw var(--tail-gap) 6.2cqw
+}
+body.qm.qm-fixed-rail #q-stage>.scene[data-guide]{--height:min(100dvh,69cqw)}
+.qm .qm-guide-heading{display:flex;align-items:center;gap:1.75cqw;min-width:0}
+.qm .scene .qm-guide-heading h2{font-size:4.37cqw;letter-spacing:.02em;line-height:1.23;color:var(--accent);font-weight:865;-webkit-text-stroke:.034em currentColor}
+.qm .scene .qm-guide-heading img,.qm .scene .qm-emblem{
+ width:5.84cqw;height:5.84cqw;flex:none;display:block;object-fit:contain
+}
+.qm .scene:has(.qm-prelude) .qm-guide-heading h2{font-size:3.52cqw}
+.qm .scene .qm-prelude{font-size:max(13px,1.18cqw);line-height:1.2;font-weight:780;letter-spacing:.095em;color:var(--accent);margin-bottom:1.25cqw}
+.qm .scene>.qm-guide{
+ display:grid;grid-template-columns:var(--g-column) minmax(0,1fr);gap:var(--g-gutter);
+ align-items:stretch;align-content:stretch;margin:0;min-height:0;isolation:isolate
+}
+.qm .scene .qm-instructions{min-width:0;margin-top:1.33cqw;position:relative;z-index:1}
+.qm .scene .qm-evidence{display:flex;flex-direction:column;min-height:0;min-width:0}
+.qm .scene .qm-evidence>[data-caution]{margin-top:1cqw;line-height:1.28;align-self:flex-start}
+.qm .scene .qm-screen{width:100%;flex:1;position:relative;container-type:size;min-height:0;display:grid;place-items:center}
+.qm .scene .qm-screen>.qm-target{
+ display:block;margin:auto;grid-area:1 / 1;position:relative;padding:0;
+ width:min(calc(100cqw - var(--pad-x,1.55vw)),calc((100cqh - var(--pad-y,1.34vw))*var(--ratio,1.6)));
+ aspect-ratio:var(--ratio,1.6);max-width:none;isolation:isolate;
+}
+.qm .scene .qm-screen>.qm-target>.qm-surface,.qm .scene .qm-screen>.qm-target>video{
+ display:block;width:100%;height:100%;position:relative;object-fit:contain;
+ border-radius:inherit;max-height:none;
+}
+.qm .scene .qm-screen>.qm-target>.qm-surface>img{width:100%;height:100%;border-radius:inherit;object-fit:contain}
+.qm .scene .qm-screen>.qm-target>.qm-surface:is(:hover,:focus-visible){color:var(--accent)}
+.qm .scene .qm-screen>.qm-target[data-frame=plain]{--pad-y:1.4vw}
+.qm .scene .qm-screen>.qm-target[data-frame=none]{--pad-y:0px;--pad-x:0px}
+.qm .scene .qm-screen>.qm-target:not([hidden])[data-arrive]{animation:qm-image-in .41s .095s var(--qm-cut) backwards}
+.qm .scene .qm-screen>.qm-target>.qm-outgoing-image{
+ position:absolute;inset:0;pointer-events:none;width:100%;height:100%;border-radius:inherit;object-fit:contain;max-height:none
+}
+@keyframes qm-image-in{from{transform:scale(.973);opacity:0}to{transform:none;opacity:1}}
+.qm .scene .qm-guide [data-pin],.qm #q-picture .qm-detail-plane [data-pin]{
+ display:block;position:absolute;color:var(--accent);border:clamp(2px,.176vw,4px) solid currentColor;
+ border-radius:clamp(5px,.53vw,12px);box-shadow:0 0 clamp(8px,1.1vw,22px) #ffbf0087;
+ opacity:0;pointer-events:none;visibility:hidden;z-index:2
+}
+.qm .scene .qm-guide [data-pin][data-open],.qm #q-picture .qm-detail-plane [data-pin][data-open]{
+ opacity:1;visibility:visible
+}
+.qm .scene .qm-guide .qm-target[data-ready] [data-pin][data-open]{
+ animation:qm-locate .5s var(--qm-cut) var(--lag,.25s) backwards
+}
+@keyframes qm-locate{from{transform:scale(1.15);opacity:0}to{transform:scale(1);opacity:1}}
+.qm .qm-tag{
+ position:absolute;display:block;background:var(--accent);color:var(--on-accent);
+ border-radius:clamp(4px,.38vw,9px);padding:.27em .61em .31em;
+ font:770 clamp(13px,min(1vw,1.9vh),24px)/1.16 var(--sans);
+ white-space:normal;width:max-content;max-width:var(--tag-max,14em);text-align:left;text-wrap:balance;
+ box-shadow:0 1px 1px #6141041a;letter-spacing:.01em
+}
+.qm .scene .qm-guide [data-pin]:has(.qm-tag){z-index:3}
+.qm .qm-tag[data-index]{font-size:12px;min-width:1.4em;padding:.08em .18em;text-align:center;line-height:1.24}
+.qm .qm-key-list{display:flex;flex-wrap:wrap;gap:.3em .8em;align-items:baseline;margin-top:.55em;font-size:max(14px,1.23cqw);line-height:1.4;text-align:left;color:var(--ink)}
+.qm .qm-key-list b{color:var(--accent);margin-right:.28em}
+.qm .qm-screen .qm-unavailable{max-width:82%;font-size:max(17px,1.7vw);line-height:1.6;text-align:center;color:var(--ink)}
+.qm .scene[data-wide] .qm-instructions,
+.qm .scene[data-wide]>.qm-guide-heading,.qm .scene[data-wide]>.qm-prelude{display:none}
+.qm .scene[data-wide]>.qm-guide{grid-template-columns:minmax(0,1fr)}
+body.qm #q-stage>.scene[data-guide][data-wide]{padding:max(70px,5.75cqw) 2cqw}
+.qm .scene .qm-explain-button{position:absolute;right:0;bottom:0;z-index:3;color:var(--accent);background:var(--bg);font-size:max(14px,1.16cqw);padding:.4em .76em;border-radius:2em;border:1px solid var(--hair)}
+.qm .scene .qm-explain-button:hover{border-color:currentColor}
+.qm .qm-note-panel{background:#161513;border-color:#433e33;color:#f4f1e9;font-size:clamp(17px,2vw,26px);line-height:1.56;padding:1.25em 1.5em}
+.qm .qm-note-panel b{color:var(--qm-gold)}
+.qm .qm-note-panel p{margin:.45em 0}
+.qm .qm-note-panel button{float:right;color:var(--qm-gold);min-height:40px}
+.qm #q-picture .qm-detail-plane{position:relative;width:min(calc(94vw - 44px),calc(76dvh * var(--ratio)));aspect-ratio:var(--ratio);line-height:1;--accent:#ffc200;--on-accent:#151105}
+.qm #q-picture .qm-detail-plane>img{width:100%;height:100%;object-fit:contain}
+.qm #q-picture .qm-tag{font-size:clamp(13px,1.3vw,24px)}
+.qm #q-picture .qm-key-list{--accent:#ffc200;--ink:#f4f1e9}
+.qm #q-picture .qm-detail-plane [data-pin][data-open]{box-shadow:0 0 0 1px #25170080,0 0 1vw #ffc2008c}
+
+/* Keep the corner marks outside the image even in the reading layout. */
+.qm .scene .qm-guide-heading img{background:white;border-radius:22%;padding:1.2cqw;box-shadow:0 0 0 1px #fff4}
+.qm .scene .qm-guide .qm-screen>.qm-target:not([data-ready]){visibility:hidden}
+.qm .scene .qm-guide .qm-screen>.qm-target>.qm-surface>img{display:block;max-height:none}
+.qm .scene .qm-screen>.qm-target>.qm-surface{height:auto}
+.qm .scene .qm-guide .qm-screen{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+.qm .scene .qm-guide .qm-track[data-walk=browse]{--explain:max(15px,1.565cqw)}
+body.qm #q-stage>.scene[data-guide][data-walk=browse]{--g-column:27.15cqw}
+.qm .scene .qm-guide .qm-track[data-walk=browse] >button[data-go]:not([aria-current]){padding-block:max(8px,.88cqw)}
+.qm .scene .qm-guide .qm-track[data-walk=browse] >button[data-go]:before{padding-top:.08em}
+.qm .scene .qm-guide .qm-target:not([data-ready]) [data-pin]{visibility:hidden}
+.qm .scene .qm-track[data-walk] >button[data-go] b{letter-spacing:-.02em;word-break:normal}
+.qm .scene .qm-track[data-walk] >button[data-go] small{letter-spacing:-.015em;overflow-wrap:anywhere}
+.qm .scene .qm-guide .qm-track[data-walk] >button[data-go] small{color:color-mix(in srgb,var(--ink) 72%,var(--bg))}
+.qm .scene .qm-guide .qm-track[data-walk] >button[data-go]::before{letter-spacing:.02em}
+.qm .scene[data-guide] .qm-instructions{align-self:start}
+.qm .scene .qm-guide>.qm-evidence{margin-left:0}
+/* The subtle diagram belongs to the background. Do not animate filters on the entire screen. */
+.qm .scene[data-guide]:not([data-ambient=off]),.qm .scene[data-ambient=orbit]{isolation:isolate}
+.qm .qm-orbit-sky{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.qm .qm-orbit-sky svg{position:absolute;left:-29cqw;top:-31cqw;width:57cqw;height:57cqw;opacity:.38;color:var(--ink);transform-origin:center;transition:transform 1.45s var(--qm-cut)}
+.qm .qm-orbit-sky i{position:absolute;inset:-15px;opacity:.69;transition:transform 1.1s ease-out;
+ background-image:radial-gradient(circle at 19% 80%,#fff6 .75px,transparent 1.9px),radial-gradient(circle at 65% 25%,#fff4 1px,transparent 2px),radial-gradient(circle at 23% 37%,#fff6 .7px,transparent 1.7px),radial-gradient(circle at 76% 12%,#fff5 .65px,transparent 1.5px),radial-gradient(circle at 12% 47%,#ffecd040 .65px,transparent 1.5px);
+ background-size:211px 127px,171px 229px,289px 247px,197px 193px,323px 208px
+}
+@media(aspect-ratio > 6/5) and (min-width:760px) and (min-height:481px){
+ .qm .scene .qm-guide{grid-template-rows:minmax(0,1fr)}
+ .qm .scene .qm-guide .qm-track[data-walk]{--row-size:max(14px,1.56cqw)}
+ .qm .scene[data-guide][data-fit=compact] .qm-track[data-walk]{--row-size:max(14px,1.45cqw);--now-size:max(19px,2.17cqw);--explain:max(15px,1.56cqw)}
+ body.qm #q-stage>.scene[data-guide][data-fit=compact]{padding-top:max(6.9cqw,53px);padding-bottom:max(6.25cqw,65px);--g-column:29.4cqw}
+ .qm .scene[data-guide][data-fit=compact] .qm-track[data-walk]>button[data-go]{padding-block:max(3px,.35cqw)}
+ .qm .scene[data-guide][data-fit=compact] .qm-track[data-walk]>button[aria-current]{padding-block:max(6px,.73cqw)}
+ .qm .scene[data-guide][data-fit=compact] .qm-guide-heading h2{font-size:3.55cqw}
+ .qm .scene[data-guide][data-fit=compact] .qm-pass{font-size:max(14px,1.48cqw);margin-top:.5cqw}
+ .qm .scene[data-guide][data-fit=compact] .qm-track[data-walk]>button[aria-current]::after{top:.55cqw;bottom:.55cqw}
+}
+@media(max-aspect-ratio:6/5),(max-width:759px),(max-height:480px){
+ body.qm #q-stage>.scene[data-guide],body.qm #q-stage>.scene[data-guide][data-wide]{padding:4.4cqw 5.5cqw 6.5cqw}
+ .qm .scene .qm-guide-heading{gap:3.3cqw}
+ .qm .scene .qm-guide-heading h2,.qm .scene:has(.qm-prelude) .qm-guide-heading h2{font-size:clamp(24px,6.4cqw,44px);text-wrap:pretty}
+ .qm .scene .qm-guide-heading img{height:clamp(40px,9cqw,67px);width:clamp(40px,9cqw,67px);padding:clamp(8px,1.7cqw,13px)}
+ .qm .scene .qm-prelude{margin-bottom:3cqw}
+ .qm .scene .qm-track[data-walk]{--row-size:clamp(15px,3.6cqw,22px);--now-size:clamp(21px,4.65cqw,28px);--explain:clamp(16px,3.75cqw,22px)!important;--number:clamp(24px,5.3cqw,33px);width:100%}
+ .qm .scene .qm-track[data-walk] >button[data-go]{grid-template-columns:2.75em minmax(0,1fr);padding-left:.75em;padding-block:.33em}
+ .qm .scene .qm-track[data-walk] >button[aria-current][data-go]{padding-block:.6em}
+ .qm .scene .qm-track[data-walk=browse] >button[data-go]{min-height:44px;align-content:center}
+ .qm .scene>.qm-guide{grid-template-columns:minmax(0,1fr);gap:5.1cqw;margin-top:3.6cqw;align-content:start;flex:auto}
+ /* On narrow screens keep the picture ahead of the growing step list. */
+ .qm .scene[data-walk=sequence] .qm-guide .qm-evidence{order:-1}
+ .qm .scene .qm-guide .qm-screen{container-type:inline-size;display:flex;align-items:center;justify-content:center;flex:none;padding:10px 0}
+ .qm .scene .qm-guide .qm-screen>.qm-target{width:min(calc(100cqw - 18px),calc(69dvh * var(--ratio,1.5)))}
+ .qm .scene .qm-guide .qm-evidence>[data-caution]{margin-top:1.5cqw}
+ .qm .scene .qm-explain-button{bottom:auto;top:100%;right:0;position:static;margin:.7em auto 0;min-height:40px}
+ .qm .scene[data-wide] .qm-screen{flex-direction:column}
+ .qm .qm-pass{gap:.7em;margin-top:.9em;font-size:clamp(16px,3.9cqw,22px)}
+ .qm .scene .qm-choice-tip{margin-top:.8em}
+ .qm .scene .qm-orbit-sky i{opacity:.44}
+}
+/* One visual identity may travel from a subject page to a corner or title. */
+.qm .scene .qm-emblem[data-icon-fit=full]{padding:0;object-fit:contain;background:transparent;box-shadow:none}
+.qm .scene .qm-emblem[data-size=hero]{height:16cqw;width:16cqw}
+.qm .scene .qm-emblem[data-size=mini]{height:3.85cqw;width:3.85cqw}
+.qm .qm-emblem[data-carried]{visibility:hidden}
+.qm .qm-carry{display:block;pointer-events:none;position:absolute;z-index:4;transform-origin:0 0;object-fit:contain}
+.qm .scene .qm-guide .qm-credit{color:var(--dim);font-weight:550;font-size:max(14px,1cqw);line-height:1.4;padding:.4em 0 .15em}
+.qm .scene .qm-step-link{font-size:max(15px,1.41cqw);margin:-.35em 0 .6em max(48px,5.94cqw);color:var(--accent)}
+.qm .scene .qm-step-link :is(a,button){display:inline-flex;min-height:32px;text-align:left;line-height:1.32;align-items:center;text-decoration:underline;text-underline-offset:.28em;text-decoration-thickness:1px}
+.qm .scene .qm-guide .qm-step-link :is(a,button):hover{color:var(--ink)}
+.qm .scene .qm-phase-line{position:absolute;left:5.8cqw;right:5.8cqw;top:5.8cqw;display:flex;align-items:center;justify-content:center;
+ font-size:max(14px,1.32cqw);line-height:1.25;color:var(--sub);font-weight:725}
+.qm .scene .qm-phase-line span{display:flex;align-items:center;gap:.42em;flex:none}
+.qm .scene .qm-phase-line span:not(:first-child)::before{content:"";margin-inline:.7em .35em;width:clamp(12px,3.6cqw,65px);height:1px;background:var(--accent);opacity:.78}
+.qm .scene .qm-phase-line b{display:grid;place-items:center;width:1.95em;aspect-ratio:1;border-radius:50%;font:400 .82em/1 var(--qm-num);border:1.5px solid var(--accent);color:var(--accent)}
+.qm .scene .qm-phase-line [aria-current]{color:var(--accent)}
+.qm .scene .qm-phase-line [aria-current] b{color:var(--on-accent);background:var(--accent)}
+.qm .scene .qm-phase-line [aria-current] b,.qm .scene .qm-phase-line [aria-current]::before{animation:qm-stage-in .48s .16s var(--qm-cut) backwards}
+@keyframes qm-stage-in{from{opacity:.1;transform:scaleX(.28)}to{opacity:1;transform:none}}
+.qm .scene[data-wide] .qm-phase-line{display:none}
+.qm .scene .qm-guide .qm-target:has(video){background:#0e0e0e}
+.qm .scene .qm-guide video{opacity:1;visibility:visible}
+.qm .scene .qm-guide .qm-track[data-walk] >button[data-go]:before{font-variant-numeric:tabular-nums}
+.qm .scene .qm-pass {gap:1.1cqw}
+.qm .scene .qm-pass strong{-webkit-text-stroke:.024em currentColor}
+.qm .scene .qm-screen>.qm-target>.qm-surface>img{aspect-ratio:var(--ratio);height:auto}
+.qm .scene .qm-guide-heading img{isolation:isolate}
+.qm .scene .qm-guide .qm-track[data-walk] >button[data-go] small{color:color-mix(in srgb,var(--ink) 70%,var(--bg))}
+.qm .scene .qm-guide .qm-instructions .qm-track[data-walk] >button[aria-current] > b i{white-space:pre-line}
+.qm .scene .qm-guide .qm-key-list{line-height:1.32}
+.qm .scene .qm-guide-heading h2{min-width:0;text-wrap:balance}
+.qm .scene:has(.qm-prelude) .qm-guide-heading h2{letter-spacing:0}
+.qm .scene[data-guide] .qm-evidence>[data-caution]{font-size:max(18px,2.25cqw)}
+@media(min-width:760px) and (min-height:481px) and (aspect-ratio > 6/5){
+ .qm .scene[data-guide][data-plain] .qm-screen{margin-bottom:3.8cqw}
+ .qm .scene[data-guide][data-walk=browse] .qm-screen{margin:1.5cqw 0 .9cqw 0}
+ .qm .scene[data-guide][data-walk=browse] .qm-evidence{padding:0 0 1.6cqw 0}
+ .qm .scene .qm-evidence:has(>[data-caution]){display:grid;grid-template-rows:minmax(0,1fr) auto auto minmax(4.1cqw,max-content);padding-bottom:1.1cqw}
+ .qm .scene .qm-evidence:has(>[data-caution])>.qm-screen{grid-row:1}
+ .qm .scene[data-guide]:not([data-wide]):has(.qm-evidence>[data-caution]) .qm-screen{max-height:min(100%,35.94cqw);margin-top:-.17cqw}
+ .qm .scene[data-guide]:not([data-wide]):has(.qm-evidence>[data-caution]) .qm-target{--pad-y:1.75vw}
+ .qm .scene .qm-evidence:has(>[data-caution])>[data-caution]{grid-row:4}
+ .qm .scene[data-wide] .qm-evidence:has(>[data-caution]){display:flex;padding-bottom:0}
+ .qm .scene[data-guide][data-plain] .qm-screen{background:color-mix(in srgb,var(--ink) 4%,transparent);border-radius:.85cqw;box-shadow:inset 0 0 0 1px var(--hair)}
+ .qm .scene[data-phase]:not([data-wide]) .qm-phase-line{top:max(51px,7.42cqw);left:6.2cqw;right:13cqw;width:fit-content;margin-inline:auto}
+ body.qm #q-stage>.scene[data-phase]:not([data-wide]){padding-top:max(81px,10.2cqw)}
+ .qm .scene .qm-guide .qm-instructions{align-self:stretch;max-height:calc(100% - 1.33cqw);overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;scrollbar-color:var(--hair) transparent;overscroll-behavior:contain}
+}
+@media(min-width:1024px) and (aspect-ratio > 6/5) and (min-height:560px){
+ body.qm:not(.qm-fold):not(.qm-compact):has(.scene[data-guide]:not([hidden])) .qm-trail{visibility:hidden!important}
+ .qm .qm-drawer .qm-unit span,.qm .qm-start>span{-webkit-text-stroke:.035em currentColor}
+ .qm .qm-drawer .qm-start b,.qm .qm-drawer .qm-part b{-webkit-text-stroke:.039em currentColor}
+ .qm .qm-part[aria-current] span{-webkit-text-stroke:.025em currentColor}
+ .qm .qm-stroke{height:10px}
+}
+@media(max-aspect-ratio:6/5),(max-width:759px),(max-height:480px){
+ .qm .scene[data-phase] .qm-phase-line{position:static;flex-wrap:wrap;justify-content:flex-start;row-gap:.55em;margin:0 0 1.1em;gap:.55em .86em}
+ .qm .scene .qm-phase-line span:not(:first-child)::before{display:none}
+ .qm .scene .qm-phase-line span{max-width:100%;flex-shrink:1}
+ .qm .scene .qm-phase-line b{flex:none}
+ .qm .scene .qm-step-link :is(a,button){min-height:42px}
+ .qm .scene .qm-step-link{margin:0 0 .4em 3.5em}
+ .qm .scene .qm-emblem[data-size=hero]{width:31cqw;height:31cqw}
+ .qm .scene .qm-emblem[data-size=mini]{width:9cqw;height:9cqw}
+}
+.qm #q-lightbox .qm-enlarge{margin-left:auto;margin-right:.35em}
+.qm #q-lightbox .qm-enlarge[aria-pressed=true]{color:var(--qm-gold)}
+.qm #q-lightbox #q-picture{padding:4px 4px 12px;overflow:auto;overscroll-behavior:contain;max-height:77dvh;align-items:start;justify-content:safe center}
+.qm #q-picture .qm-detail-plane{width:min(calc(94vw - 12px),calc(74dvh * var(--ratio)))}
+.qm #q-picture .qm-detail-plane[data-large]{width:min(calc((94vw - 12px)*2.2),calc(170dvh * var(--ratio)))}
+.qm #q-picture .qm-detail-plane[data-large] img{max-width:none}
+.qm #q-picture:has([data-large]){cursor:grab}
+.qm #q-picture:has([data-large]):active{cursor:grabbing}
+.qm #q-picture .qm-detail-plane img{user-select:none;-webkit-user-drag:none}
+.qm #q-picture:has(.qm-detail-plane){grid-template-columns:max-content}
+.qm #q-picture .qm-key-list{max-width:88vw}
+@media(max-width:530px){
+ .qm #q-lightbox .q-dh{padding-inline:12px;gap:5px;font-size:14px}
+ .qm #q-lightbox .q-dh button{font-size:14px;padding:.52em .54em}
+}
+
+/* With very little vertical space put the current instruction beside the picture. */
+@media (min-width:560px) and (max-height:480px){
+ body.qm #q-stage>.scene[data-guide]:not([data-wide]){padding:6px 4cqw 12px;--reading-space:max(148px,calc(100dvh - 166px))}
+ body.qm #q-stage>.scene[data-guide][data-phase]{--reading-space:max(134px,calc(100dvh - 195px))}
+ .qm .scene[data-guide] .qm-phase-line{font-size:13px;margin-bottom:5px}
+ .qm .scene[data-guide] .qm-guide-heading{gap:12px;align-items:center}
+ .qm .scene[data-guide] .qm-guide-heading h2{font-size:clamp(22px,3.3vw,27px)}
+ .qm .scene[data-guide] .qm-guide-heading img{width:32px;height:32px;padding:6px}
+ .qm .scene[data-guide]:not([data-wide])>.qm-guide{grid-template-columns:42% minmax(0,1fr);gap:3cqw;margin-top:7px;align-items:start}
+ .qm .scene[data-guide]:not([data-wide]) .qm-guide .qm-evidence{order:0;margin:0;min-width:0}
+ .qm .scene[data-guide]:not([data-wide]) .qm-guide .qm-instructions{margin:0}
+ .qm .scene[data-guide][data-walk=sequence]:not([data-wide]) .qm-guide .qm-instructions{max-height:var(--reading-space);overflow:auto;scrollbar-width:thin}
+ .qm .scene[data-guide] .qm-guide .qm-instructions .qm-track[data-walk]{--row-size:14px;--now-size:18px;--number:21px;--explain:15px!important}
+ .qm .scene[data-guide] .qm-guide .qm-track[data-walk] >button[data-go]{padding-block:4px;padding-left:11px;grid-template-columns:2.4em minmax(0,1fr)}
+ .qm .scene[data-guide] .qm-guide .qm-track[data-walk] >button[aria-current] small{padding-top:5px}
+ .qm .scene[data-guide] .qm-guide .qm-track[data-walk] >button[aria-current]::after{top:3px;bottom:3px}
+ .qm .scene[data-guide] .qm-pass{font-size:14px;margin-top:8px}
+ .qm .scene[data-guide]:not([data-wide]) .qm-guide .qm-screen{padding:6px 0}
+ .qm .scene[data-guide]:not([data-wide]) .qm-guide .qm-screen>.qm-target{width:min(calc(100cqw - 16px),calc((var(--reading-space) - 36px) * var(--ratio,1.5)))}
+ .qm .scene[data-guide] .qm-credit{font-size:12px;margin-top:4px}
+}
+
+@media (max-aspect-ratio:6/5) and (min-height:481px), (max-width:759px) and (min-height:481px), (max-width:559px){
+ .qm .scene[data-guide][data-walk=sequence]:not([data-wide]) .qm-instructions{
+   overflow-y:auto;overflow-x:hidden;max-height:var(--remaining,none);scrollbar-width:thin;scrollbar-color:var(--hair) transparent
+ }
+}
+@media(max-width:559px) and (max-height:710px){
+ body.qm #q-stage>.scene[data-guide]:not([data-wide]){padding-block:7px 12px}
+ .qm .scene[data-guide] .qm-phase-line{font-size:13px;margin-bottom:7px}
+ .qm .scene[data-guide] .qm-guide-heading h2{font-size:22px}
+ .qm .scene[data-guide] .qm-guide-heading img{width:32px;height:32px;padding:6px}
+ .qm .scene[data-guide]:not([data-wide])>.qm-guide{margin-top:6px;gap:8px}
+ .qm .scene[data-guide] .qm-guide .qm-screen{padding:6px 0}
+ .qm .scene[data-guide]:not([data-wide]) .qm-guide .qm-screen>.qm-target{width:min(calc(100cqw - 18px),calc(max(144px,100dvh - 395px)*var(--ratio,1.5)))}
+ .qm .scene[data-guide] .qm-guide .qm-track[data-walk]>button[data-go]{padding-block:5px}
+ .qm .scene[data-guide] .qm-pass{font-size:14px;line-height:1.38;margin-top:7px}
+ .qm .scene[data-guide] .qm-credit{margin-top:5px}
+}
+
+@media (min-width:560px) and (min-height:481px) and (max-aspect-ratio:6/5),
+       (min-width:560px) and (min-height:481px) and (max-width:759px){
+ body.qm #q-stage>.scene[data-guide]:not([data-wide]){padding-block:2.1cqw 1.5cqw}
+ .qm .scene[data-guide] .qm-phase-line{margin-bottom:12px}
+ .qm .scene[data-guide] .qm-guide-heading h2{font-size:clamp(24px,4.4cqw,39px)}
+ .qm .scene[data-guide] .qm-guide-heading img{width:clamp(36px,6.7cqw,54px);height:clamp(36px,6.7cqw,54px);padding:9px}
+ .qm .scene[data-guide]:not([data-wide])>.qm-guide{margin-top:1.7cqw;gap:1.35cqw}
+ .qm .scene[data-guide]:not([data-wide]) .qm-guide .qm-screen>.qm-target{width:min(calc(100cqw - 18px),calc(47dvh*var(--ratio,1.5)))}
+}
+@media (min-width:650px) and (min-height:481px) and (min-aspect-ratio:1/1) and (max-aspect-ratio:6/5),
+       (min-width:560px) and (min-height:481px) and (max-width:759px) and (min-aspect-ratio:1/1){
+ .qm .scene[data-guide]:not([data-wide])>.qm-guide{grid-template-columns:39% minmax(0,1fr);gap:3cqw}
+ .qm .scene[data-guide]:not([data-wide]) .qm-guide .qm-evidence{order:0}
+ .qm .scene[data-guide] .qm-track[data-walk]{--row-size:clamp(14px,1.95cqw,20px);--now-size:clamp(18px,2.7cqw,27px);--number:clamp(20px,3cqw,32px);--explain:clamp(15px,2cqw,21px)!important}
+}
